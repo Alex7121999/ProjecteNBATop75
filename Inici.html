@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descobreix els 75 millors jugadors de la història de l'NBA.">
+    <title>NBA Top 75</title>
+
+    <!-- Tipografia Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        /* Enllaç per saltar directament al contingut */
+        .skip-link {
+            position: absolute;
+            top: -5rem;
+            left: 1rem;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+            background: #17408B;
+            color: white;
+            border-radius: 0.3125rem;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        /* Focus visible per a la navegació amb teclat */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        summary:focus-visible {
+            outline: 0.1875rem solid #17408B;
+            outline-offset: 0.1875rem;
+        }
+
+        /* Respectar la preferència de moviment reduït */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="m-0 bg-white font-['Oswald'] text-black">
+
+    <!-- Enllaç per saltar la navegació -->
+    <a href="#contingut-principal" class="skip-link">
+        Saltar al contingut principal
+    </a>
+
+    <!-- CAPÇALERA -->
+    <!-- CORRECCIÓ: ja no és fixed, ocupa el seu espai natural -->
+    <header class="relative z-50 w-full border-b-[0.1875rem] border-[#17408B] bg-[#D2D2D2]">
+
+        <div class="mx-auto flex max-w-[120rem] items-center justify-between gap-5 px-5 py-2 max-[62rem]:flex-col">
+
+            <!-- LOGO -->
+            <a href="inici.html" class="shrink-0" aria-label="Tornar a l'inici">
+                <img src="img/images.jpg" alt="Logotip de l'NBA"
+                    class="h-14 cursor-pointer rounded-[0.9375rem] transition-transform duration-300 hover:scale-105 max-[30rem]:h-12">
+            </a>
+
+            <!-- BARRA DE NAVEGACIÓ -->
+            <nav class="flex-1" aria-label="Navegació principal">
+                <ul
+                    class="m-0 flex list-none flex-wrap items-center justify-center gap-6 p-0 max-[75rem]:gap-4 max-[48rem]:gap-3">
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Jugadors
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Equips
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Campionats (Anells)
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            MVPs
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            All Star
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Saló de la Fama
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- CERCADOR I ACCÉS -->
+            <div class="flex shrink-0 items-center gap-4 max-[62rem]:flex-wrap max-[62rem]:justify-center">
+
+                <form role="search" aria-label="Cercador de jugadors" action="inici.html" method="get">
+                    <label for="cerca-jugadors" class="sr-only">
+                        Cerca jugadors
+                    </label>
+
+                    <input id="cerca-jugadors" name="q" type="search" placeholder="Cerca jugadors..."
+                        class="w-[11.875rem] max-w-full rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-3 py-2 text-[0.9375rem] focus:border-[#FF002F]">
+                </form>
+
+                <div class="flex items-center gap-2 max-[30rem]:flex-col">
+
+                    <a href="login.html"
+                        class="rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
+                        Inicia la sessió
+                    </a>
+
+                    <a href="register.html"
+                        class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
+                        Registra't
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <!-- CORRECCIÓ: eliminat el padding superior de la capçalera fixa -->
+    <main id="contingut-principal" tabindex="-1" class="pb-[1.875rem]">
+
+        <div
+            class="mx-auto grid max-w-full grid-cols-[minmax(0,1fr)_12.5rem] items-start gap-5 px-6 max-[62rem]:grid-cols-1 max-[48rem]:px-5 max-[30rem]:px-3">
+
+            <!-- SECCIÓ PRINCIPAL -->
+            <section aria-labelledby="titol-principal"
+                class="min-w-0 rounded-[0.625rem] bg-white px-[1.5625rem] pb-[1.875rem] pt-0 text-center max-[30rem]:px-2">
+
+                <!-- TÍTOL PRINCIPAL -->
+                <h1 id="titol-principal"
+                    class="mb-4 mt-0 text-center text-[2.5rem] font-bold uppercase tracking-[0.125rem] text-[#384964] max-[30rem]:text-[1.75rem]">
+                    Els 75 millors jugadors de la NBA
+                </h1>
+
+                <!-- TEXT INTRODUCTORI -->
+                <div
+                    class="mx-auto mb-[1.875rem] max-w-[65.625rem] text-center text-[1.125rem] leading-[1.8] text-[#384964]">
+
+                    <p class="mb-4">
+                        L'NBA és molt més que una lliga de bàsquet: és una competició que ha marcat la història
+                        d'aquest esport i que ha vist jugar algunes de les figures més importants de tots els temps.
+                        Amb motiu del seu 75è aniversari, l'any 2021 es va presentar l'NBA 75th Anniversary Team,
+                        una selecció dels 75 millors jugadors de la història de la lliga, que reconeix el talent,
+                        la trajectòria i l'impacte de diferents generacions de llegendes del bàsquet.
+                    </p>
+
+                    <p class="mb-4">
+                        Des de figures històriques com Michael Jordan, Magic Johnson i Larry Bird fins a estrelles
+                        com LeBron James, Stephen Curry i Kevin Durant, aquesta selecció reuneix jugadors que han
+                        deixat una empremta inesborrable en aquest esport.
+                    </p>
+
+                    <p class="mb-0 text-[1.375rem]">
+                        <strong>
+                            Les llegendes no s'obliden. La seva història es viu a través del joc.
+                        </strong>
+                    </p>
+
+                </div>
+
+                <!-- GRAELLA DE 75 TARGETES -->
+                <div id="players-grid" aria-hidden="true"
+                    class="mx-auto grid grid-cols-4 gap-5 px-5 max-[68.75rem]:grid-cols-3 max-[48rem]:grid-cols-2 max-[30rem]:grid-cols-1 max-[30rem]:px-2">
+                </div>
+
+            </section>
+
+            <!-- BARRA LATERAL -->
+            <aside aria-labelledby="titol-filtres"
+                class="sticky top-[6.5625rem] mt-0 flex h-[calc(100vh-8.125rem)] min-h-0 flex-col justify-center self-start overflow-y-auto rounded-[0.625rem] border-[0.1875rem] border-[#17408B] bg-[#D2D2D2] p-4 text-center max-[62rem]:static max-[62rem]:order-2 max-[62rem]:mt-0 max-[62rem]:h-fit max-[62rem]:overflow-visible">
+
+                <!-- TÍTOL DE LA BARRA LATERAL -->
+                <h2 id="titol-filtres"
+                    class="mb-5 mt-0 text-center text-[1.375rem] font-bold uppercase tracking-[0.0625rem] text-[#FF002F]">
+                    Ordenar per
+                </h2>
+
+                <ul class="m-0 list-none space-y-4 p-0">
+
+                    <!-- DESPLEGABLE DE POSICIÓ -->
+                    <li>
+                        <details>
+                            <summary
+                                class="cursor-pointer text-center text-[1.125rem] font-bold text-[#384964] hover:text-[#FF002F]">
+                                Posició
+                            </summary>
+
+                            <ul class="ml-0 mt-2 list-none space-y-2 border-t-2 border-[#3A6AA7] p-0 pt-2">
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Base (PG)
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Escorta (SG)
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Aler (SF)
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Ala-pivot (PF)
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Pivot (C)
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+
+                    <!-- DESPLEGABLE DE NACIONALITAT -->
+                    <li>
+                        <details>
+                            <summary
+                                class="cursor-pointer text-center text-[1.125rem] font-bold text-[#384964] hover:text-[#FF002F]">
+                                Nacionalitat
+                            </summary>
+
+                            <ul class="ml-0 mt-2 list-none space-y-2 border-t-2 border-[#3A6AA7] p-0 pt-2">
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Estats Units
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Canadà
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        França
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Espanya
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Sèrbia
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#"
+                                        class="text-[1.0625rem] text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                                        Altres
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+
+                    <!-- OPCIONS D'ORDENACIÓ -->
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Partits
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Punts
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Rebots
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Assistències
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Robatoris
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Taps
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Doble-doble
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#"
+                            class="block text-center text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            Triple-doble
+                        </a>
+                    </li>
+
+                </ul>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- CREACIÓ DE LES 75 TARGETES BUIDES -->
+    <script>
+        const grid = document.getElementById("players-grid");
+
+        for (let i = 0; i < 75; i++) {
+            const card = document.createElement("div");
+
+            card.className =
+                "h-[12.5rem] rounded-[0.625rem] border-[0.1875rem] border-[#17408B] bg-[#D2D2D2] " +
+                "transition duration-200 hover:scale-[1.03] hover:border-[#FF002F]";
+
+            grid.appendChild(card);
+        }
+    </script>
+
+    <!-- PEU DE PÀGINA -->
+    <footer class="w-full bg-[#101010] px-4 py-5 text-center">
+        <p class="text-sm text-gray-400">
+            © 2026 NBA Top 75. Tots els drets reservats.
+        </p>
+    </footer>
+
+</body>
+
+</html>
