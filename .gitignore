@@ -1,0 +1,7 @@
+# Configuració privada i credencials
+php/configuracio.php
+
+# Fitxers temporals
+*.log
+.DS_Store
+Thumbs.db

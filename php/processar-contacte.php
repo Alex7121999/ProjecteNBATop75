@@ -1,5 +1,17 @@
 
 <?php
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+// Carreguem les classes de PHPMailer.
+require __DIR__ . '/../PHPMailer-master/src/Exception.php';
+require __DIR__ . '/../PHPMailer-master/src/PHPMailer.php';
+require __DIR__ . '/../PHPMailer-master/src/SMTP.php';
+
+// Carreguem la configuració SMTP.
+require __DIR__ . '/configuracio.php';
+
 // Comprovem que el formulari s'hagi enviat mitjançant POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../contacte.php');
@@ -53,12 +65,47 @@ if ($dades['missatge'] !== '' && strpos($dades['missatge'], "\0") !== false) {
 
 // Si hi ha errors, tornem a mostrar el formulari.
 if (!empty($errors)) {
-    require '../contacte.php';
+    require __DIR__ . '/../contacte.php';
     exit;
 }
 
-// Si tot és correcte, mostrem un missatge de confirmació.
-$missatgeInfo = 'Les dades s’han validat correctament. L’enviament del correu encara està pendent de configurar.';
+// Configurem i enviem el correu.
+$mail = new PHPMailer(true);
 
-require '../contacte.php';
+try {
+    // Configuració SMTP de Gmail.
+    $mail->isSMTP();
+    $mail->Host = SMTP_HOST;
+    $mail->SMTPAuth = true;
+    $mail->Username = SMTP_USER;
+    $mail->Password = SMTP_PASS;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port = SMTP_PORT;
+
+    // Configuració del remitent i destinatari.
+    $mail->setFrom(SMTP_USER, 'NBA Top 75');
+    $mail->addAddress(CORREU_DESTINACIO);
+
+    // Afegim el correu de la persona que ha omplert el formulari.
+    $mail->addReplyTo($dades['correu'], $dades['nom']);
+
+    // Contingut del missatge.
+    $mail->isHTML(false);
+    $mail->Subject = 'Nou missatge del formulari NBA Top 75';
+    $mail->Body =
+        "Nom: {$dades['nom']}\n" .
+        "Correu: {$dades['correu']}\n\n" .
+        "Missatge:\n{$dades['missatge']}";
+
+    // Enviem el correu.
+    $mail->send();
+
+    $missatgeInfo = 'El missatge s’ha enviat correctament.';
+
+} catch (Exception $e) {
+    $missatgeInfo = 'No s’ha pogut enviar el missatge. Revisa la configuració SMTP.';
+}
+
+// Tornem al formulari amb el resultat.
+require __DIR__ . '/../contacte.php';
 exit;
