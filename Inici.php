@@ -3,10 +3,53 @@
 
 require_once __DIR__ . '/models/Jugador.php';
 
-$modelJugador = new Jugador();
-$jugadors = $modelJugador->obtenirTots();
+try {
+    $modelJugador = new Jugador();
+
+    // Quantitats disponibles de jugadors per pàgina
+    $opcionsJugadors = [5, 10, 15, 20];
+
+    // Obtenir la quantitat seleccionada
+    $jugadorsPerPagina = filter_input(INPUT_GET, 'per_pagina', FILTER_VALIDATE_INT);
+
+    // Si la quantitat no és vàlida, utilitzar 5 per defecte
+    if (!in_array($jugadorsPerPagina, $opcionsJugadors, true)) {
+        $jugadorsPerPagina = 5;
+    }
+
+    // Obtenir la pàgina actual
+    $paginaActual = filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT);
+
+    if (!$paginaActual || $paginaActual < 1) {
+        $paginaActual = 1;
+    }
+
+    // Consultar el nombre total de jugadors
+    $totalJugadors = $modelJugador->obtenirTotalJugadors();
+
+    // Calcular el nombre total de pàgines
+    $totalPagines = (int) ceil($totalJugadors / $jugadorsPerPagina);
+
+    // Evitar accedir a una pàgina inexistent
+    if ($totalPagines > 0 && $paginaActual > $totalPagines) {
+        $paginaActual = $totalPagines;
+    }
+
+    // Calcular el desplaçament dels registres
+    $offset = ($paginaActual - 1) * $jugadorsPerPagina;
+
+    // Obtenir els jugadors de la pàgina actual
+    $jugadors = $modelJugador->obtenirJugadorsPaginats(
+        $jugadorsPerPagina,
+        $offset
+    );
+
+} catch (PDOException $e) {
+    die("Error en consultar els jugadors: " . $e->getMessage());
+}
 
 ?>
+
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -46,14 +89,14 @@ $jugadors = $modelJugador->obtenirTots();
         a:focus-visible,
         button:focus-visible,
         input:focus-visible,
-        summary:focus-visible {
+        summary:focus-visible,
+        select:focus-visible {
             outline: 0.1875rem solid #17408B;
             outline-offset: 0.1875rem;
         }
 
         /* Respectar la preferència de moviment reduït */
         @media (prefers-reduced-motion: reduce) {
-
             *,
             *::before,
             *::after {
@@ -271,6 +314,88 @@ $jugadors = $modelJugador->obtenirTots();
                     <?php endif; ?>
 
                 </div>
+
+                <!-- PAGINACIÓ I SELECTOR DE JUGADORS -->
+                <?php if ($totalJugadors > 0): ?>
+
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+
+                        <!-- BOTÓ ANTERIOR -->
+                        <?php if ($totalPagines > 1): ?>
+
+                            <?php if ($paginaActual > 1): ?>
+
+                                <a href="?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['pagina' => $paginaActual - 1])), ENT_QUOTES, 'UTF-8') ?>"
+                                    class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 font-bold text-white no-underline transition-colors hover:bg-[#FF002F]">
+                                    ← Anterior
+                                </a>
+
+                            <?php else: ?>
+
+                                <span class="cursor-not-allowed rounded-[0.3125rem] bg-gray-300 px-4 py-2 font-bold text-gray-500">
+                                    ← Anterior
+                                </span>
+
+                            <?php endif; ?>
+
+                            <!-- PÀGINA ACTUAL -->
+                            <span class="text-base font-bold text-[#384964]">
+                                Pàgina <?= $paginaActual ?> de <?= $totalPagines ?>
+                            </span>
+
+                            <!-- BOTÓ SEGÜENT -->
+                            <?php if ($paginaActual < $totalPagines): ?>
+
+                                <a href="?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['pagina' => $paginaActual + 1])), ENT_QUOTES, 'UTF-8') ?>"
+                                    class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 font-bold text-white no-underline transition-colors hover:bg-[#FF002F]">
+                                    Següent →
+                                </a>
+
+                            <?php else: ?>
+
+                                <span class="cursor-not-allowed rounded-[0.3125rem] bg-gray-300 px-4 py-2 font-bold text-gray-500">
+                                    Següent →
+                                </span>
+
+                            <?php endif; ?>
+
+                        <?php endif; ?>
+
+                        <!-- SELECTOR DE JUGADORS PER PÀGINA -->
+                        <form action="Inici.php" method="get"
+                            class="flex items-center gap-2">
+
+                            <?php if (isset($_GET['q']) && $_GET['q'] !== ''): ?>
+                                <input type="hidden" name="q"
+                                    value="<?= htmlspecialchars($_GET['q'], ENT_QUOTES, 'UTF-8') ?>">
+                            <?php endif; ?>
+
+                            <label for="per_pagina" class="text-sm font-bold text-[#384964] whitespace-nowrap">
+                                Mostrar:
+                            </label>
+
+                            <select
+                                name="per_pagina"
+                                id="per_pagina"
+                                onchange="this.form.submit()"
+                                class="cursor-pointer rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-2 py-2 text-sm font-bold text-[#384964] focus:border-[#FF002F]">
+
+                                <?php foreach ($opcionsJugadors as $opcio): ?>
+
+                                    <option value="<?= $opcio ?>"
+                                        <?= $jugadorsPerPagina === $opcio ? 'selected' : '' ?>>
+                                        <?= $opcio ?>
+                                    </option>
+
+                                <?php endforeach; ?>
+
+                            </select>
+
+                        </form>
+
+                    </div>
+
+                <?php endif; ?>
 
             </section>
 

@@ -31,6 +31,41 @@ class Jugador
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Consultar el nombre total de jugadors
+    public function obtenirTotalJugadors()
+    {
+        $consulta = "SELECT COUNT(*) AS total FROM jugadors";
+
+        $stmt = $this->connexio->prepare($consulta);
+        $stmt->execute();
+
+        return $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    }
+
+    // Consultar els jugadors d'una pàgina concreta
+    public function obtenirJugadorsPaginats($limit, $offset)
+    {
+        $consulta = "SELECT j.*,
+                            GROUP_CONCAT(e.nom SEPARATOR ', ') AS equips
+                     FROM jugadors j
+                     LEFT JOIN jugadors_equips je
+                        ON j.id = je.jugador_id
+                     LEFT JOIN equips e
+                        ON je.equip_id = e.id
+                     GROUP BY j.id
+                     ORDER BY j.ordre_alfabetic ASC
+                     LIMIT :limit OFFSET :offset";
+
+        $stmt = $this->connexio->prepare($consulta);
+
+        $stmt->bindValue(':limit', (int) $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', (int) $offset, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     // Consultar un jugador pel seu identificador
     public function obtenirPerId($id)
     {
