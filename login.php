@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -177,6 +176,20 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                     <p id="error-password" class="mb-3 ml-2 text-sm font-bold text-[#b00020]"
                         aria-live="polite"></p>
+
+                    <!-- RECORDAR-ME -->
+                    <div class="mb-4 flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            id="recordar"
+                            name="recordar"
+                            value="1"
+                            class="h-4 w-4 cursor-pointer">
+
+                        <label for="recordar" class="cursor-pointer text-sm">
+                            Recordar-me
+                        </label>
+                    </div>
 
                     <!-- RECUPERAR CONTRASENYA -->
                     <div class="mb-4 text-left">

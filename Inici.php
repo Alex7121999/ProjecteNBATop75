@@ -1,3 +1,55 @@
+<?php
+
+session_start();
+
+require_once __DIR__ . '/models/Usuari.php';
+
+// Comprovar si hi ha una sessió activa
+if (!isset($_SESSION['usuari_id']) && isset($_COOKIE['recordar_token'])) {
+
+    $token = $_COOKIE['recordar_token'];
+
+    // Validar el format del token
+    if (preg_match('/^[a-f0-9]{64}$/', $token)) {
+
+        $tokenHash = hash('sha256', $token);
+
+        $usuariModel = new Usuari();
+
+        // Buscar el token a la base de dades
+        $usuari = $usuariModel->obtenirTokenRecordar($tokenHash);
+
+        if ($usuari) {
+
+            // Recuperar la sessió
+            session_regenerate_id(true);
+
+            $_SESSION['usuari_id'] = $usuari['usuari_id'];
+            $_SESSION['nom_usuari'] = $usuari['nom_usuari'];
+
+        } else {
+
+            // El token no és vàlid o ha caducat
+            $usuariModel->eliminarTokenRecordar($tokenHash);
+
+            setcookie('recordar_token', '', [
+                'expires' => time() - 3600,
+                'path' => '/NBATOP75/',
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+        }
+
+    }
+}
+
+// Protegir la pàgina si no hi ha sessió
+if (!isset($_SESSION['usuari_id'])) {
+    header('Location: login.php');
+    exit;
+}
+
+?>
 
 <?php
 
@@ -190,16 +242,15 @@ try {
                         class="w-[11.875rem] max-w-full rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-3 py-2 text-[0.9375rem] focus:border-[#FF002F]">
                 </form>
 
-                <div class="flex items-center gap-2 max-[30rem]:flex-col">
+                <div class="flex items-center gap-3 max-[30rem]:flex-col">
 
-                    <a href="login.php"
+                    <span class="font-bold text-[#384964]">
+                        Hola, <?= htmlspecialchars($_SESSION['nom_usuari'], ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <a href="logout.php"
                         class="rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
-                        Inicia la sessió
-                    </a>
-
-                    <a href="register.php"
-                        class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
-                        Registra't
+                        Tanca la sessió
                     </a>
 
                 </div>

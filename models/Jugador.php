@@ -1,14 +1,15 @@
-
 <?php
+
+require_once __DIR__ . '/../php/connexio.php';
 
 class Jugador
 {
     private $connexio;
 
-    // Constructor: estableix la connexio amb la base de dades
+    // Constructor: estableix la connexió amb la base de dades
     public function __construct()
     {
-        require_once __DIR__ . '/../php/connexio.php';
+        global $connexio;
         $this->connexio = $connexio;
     }
 

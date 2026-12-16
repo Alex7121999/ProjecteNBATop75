@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -14,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Recollir les dades del formulari
 $nomUsuari = trim($_POST['user'] ?? '');
 $contrasenya = $_POST['password'] ?? '';
+$recordar = isset($_POST['recordar']) && $_POST['recordar'] === '1';
 
 // Comprovar que els camps no estiguin buits
 if ($nomUsuari === '' || $contrasenya === '') {
@@ -36,6 +36,55 @@ session_regenerate_id(true);
 
 $_SESSION['usuari_id'] = $usuari['id'];
 $_SESSION['nom_usuari'] = $usuari['nom_usuari'];
+
+// Gestionar l'opció Recordar-me
+if ($recordar) {
+
+    // Generar un token aleatori
+    $token = bin2hex(random_bytes(32));
+
+    // Guardar només el hash del token a la base de dades
+    $tokenHash = hash('sha256', $token);
+
+    // Data d'expiració: 30 dies
+    $expiracio = time() + (30 * 24 * 60 * 60);
+
+    $dataExpiracio = date('Y-m-d H:i:s', $expiracio);
+
+    // Guardar el token associat a l'usuari
+    $usuariModel->guardarTokenRecordar(
+        $usuari['id'],
+        $tokenHash,
+        $dataExpiracio
+    );
+
+    // Crear la cookie
+    setcookie('recordar_token', $token, [
+        'expires' => $expiracio,
+        'path' => '/NBATOP75/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
+} else {
+
+    // Si no es marca Recordar-me, eliminar la cookie anterior
+    if (isset($_COOKIE['recordar_token'])) {
+
+        $tokenHash = hash('sha256', $_COOKIE['recordar_token']);
+
+        $usuariModel->eliminarTokenRecordar($tokenHash);
+    }
+
+    setcookie('recordar_token', '', [
+        'expires' => time() - 3600,
+        'path' => '/NBATOP75/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+}
 
 // Redirigir a la pàgina principal
 header('Location: ../Inici.php');
