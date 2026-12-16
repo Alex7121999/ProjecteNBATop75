@@ -1,3 +1,29 @@
+
+<?php
+session_start();
+
+$missatgeError = '';
+$missatgeCorrecte = '';
+
+if (isset($_GET['error'])) {
+    switch ($_GET['error']) {
+        case 'camps_buits':
+            $missatgeError = "Has d'introduir l’usuari i la contrasenya.";
+            break;
+        case 'credencials_incorrectes':
+            $missatgeError = 'L’usuari o la contrasenya són incorrectes.';
+            break;
+        default:
+            $missatgeError = 'S’ha produït un error en iniciar sessió.';
+            break;
+    }
+}
+
+if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
+    $missatgeCorrecte = 'Registre completat correctament. Ja pots iniciar sessió.';
+}
+?>
+
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -17,7 +43,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <style>
-        /* Enllaç per saltar directament al contingut */
         .skip-link {
             position: absolute;
             top: -100px;
@@ -33,7 +58,6 @@
             top: 1rem;
         }
 
-        /* Focus visible per a la navegació amb teclat */
         a:focus-visible,
         button:focus-visible,
         input:focus-visible {
@@ -41,7 +65,6 @@
             outline-offset: 4px;
         }
 
-        /* Respectar la preferència de moviment reduït */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -73,20 +96,18 @@
             <section aria-label="Navegació principal"
                 class="flex flex-1 flex-col items-center justify-center">
 
-                <!-- LOGO NBA -->
                 <img src="img/images.jpg" alt="Logotip de l'NBA"
                     class="w-[20rem] max-w-[85%] object-contain max-[62rem]:mt-5 max-[62rem]:w-[15.625rem]">
 
-                <!-- BOTONS DE NAVEGACIÓ -->
                 <nav aria-label="Navegació del compte"
                     class="mt-5 flex gap-[0.9375rem] max-[36rem]:flex-col max-[36rem]:gap-[0.625rem]">
 
-                    <a href="register.html"
+                    <a href="register.php"
                         class="rounded-[1.25rem] border-2 border-black bg-[#3A6AA7] px-[1.5625rem] py-[0.625rem] font-bold text-black no-underline transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
                         REGISTRA'T
                     </a>
 
-                    <a href="inici.html"
+                    <a href="Inici.php"
                         class="rounded-[1.25rem] border-2 border-black bg-[#3A6AA7] px-[1.5625rem] py-[0.625rem] font-bold text-black no-underline transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
                         TORNAR
                     </a>
@@ -104,13 +125,28 @@
                     INICI DE SESSIÓ
                 </h1>
 
-                <!-- FORMULARI -->
-                <form id="login-form" class="w-full" novalidate>
+                <!-- MISSATGE DE REGISTRE CORRECTE -->
+                <?php if ($missatgeCorrecte !== ''): ?>
+                    <div role="status"
+                        class="mb-4 rounded-lg border-2 border-green-700 bg-green-50 p-3 text-center text-sm font-bold text-green-800">
+                        <?= htmlspecialchars($missatgeCorrecte, ENT_QUOTES, 'UTF-8') ?>
+                    </div>
+                <?php endif; ?>
 
-                    <!-- MISSATGE GENERAL -->
-                    <p id="missatge-error" role="alert" aria-live="assertive"
-                        class="mb-3 text-center text-sm font-bold text-[#b00020]" hidden>
-                    </p>
+                <!-- MISSATGE D'ERROR DEL SERVIDOR -->
+                <?php if ($missatgeError !== ''): ?>
+                    <div role="alert"
+                        class="mb-4 rounded-lg border-2 border-[#B00020] bg-red-50 p-3 text-center text-sm font-bold text-[#B00020]">
+                        <?= htmlspecialchars($missatgeError, ENT_QUOTES, 'UTF-8') ?>
+                    </div>
+                <?php endif; ?>
+
+                <!-- FORMULARI -->
+                <form id="login-form"
+                    class="w-full"
+                    action="controladors/ControladorLogin.php"
+                    method="POST"
+                    novalidate>
 
                     <!-- USUARI -->
                     <label for="user" class="mb-1 ml-[0.625rem] block text-[0.7rem] font-bold">
@@ -158,50 +194,43 @@
 
                     </button>
 
-                    <!-- MISSATGE DE RESULTAT -->
-                    <p id="resultat-login" role="status" aria-live="polite"
-                        class="mt-3 text-center text-sm font-bold">
-                    </p>
-
-                    <!-- SEPARADOR -->
-                    <div class="my-6 flex items-center gap-3" aria-hidden="true">
-
-                        <div class="h-px flex-1 bg-gray-400"></div>
-
-                        <span class="text-[0.75rem] font-bold text-gray-600">
-                            O INICIA LA SESSIÓ AMB
-                        </span>
-
-                        <div class="h-px flex-1 bg-gray-400"></div>
-
-                    </div>
-
-                    <!-- AUTENTICACIÓ AMB GOOGLE I APPLE -->
-                    <div class="flex justify-center gap-[0.9375rem]">
-
-                        <!-- GOOGLE -->
-                        <button type="button"
-                            aria-label="Inicia la sessió amb Google"
-                            class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
-
-                            <img src="img/logogoogle.png" alt=""
-                                class="h-[1.5625rem] w-[1.5625rem] object-contain">
-
-                        </button>
-
-                        <!-- APPLE -->
-                        <button type="button"
-                            aria-label="Inicia la sessió amb Apple"
-                            class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
-
-                            <img src="img/logoappel.png" alt=""
-                                class="h-[1.5625rem] w-[1.5625rem] object-contain">
-
-                        </button>
-
-                    </div>
-
                 </form>
+
+                <!-- SEPARADOR -->
+                <div class="my-6 flex items-center gap-3" aria-hidden="true">
+
+                    <div class="h-px flex-1 bg-gray-400"></div>
+
+                    <span class="text-[0.75rem] font-bold text-gray-600">
+                        O INICIA LA SESSIÓ AMB
+                    </span>
+
+                    <div class="h-px flex-1 bg-gray-400"></div>
+
+                </div>
+
+                <!-- AUTENTICACIÓ AMB GOOGLE I APPLE -->
+                <div class="flex justify-center gap-[0.9375rem]">
+
+                    <button type="button"
+                        aria-label="Inicia la sessió amb Google"
+                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
+
+                        <img src="img/logogoogle.png" alt=""
+                            class="h-[1.5625rem] w-[1.5625rem] object-contain">
+
+                    </button>
+
+                    <button type="button"
+                        aria-label="Inicia la sessió amb Apple"
+                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
+
+                        <img src="img/logoappel.png" alt=""
+                            class="h-[1.5625rem] w-[1.5625rem] object-contain">
+
+                    </button>
+
+                </div>
 
             </section>
 
@@ -226,52 +255,39 @@
         const errorUsuari = document.getElementById("error-user");
         const errorContrasenya = document.getElementById("error-password");
 
-        const resultat = document.getElementById("resultat-login");
-
         formulari.addEventListener("submit", function (event) {
-            event.preventDefault();
 
-            // Reiniciar errors
             errorUsuari.textContent = "";
             errorContrasenya.textContent = "";
-            resultat.textContent = "";
 
             usuari.removeAttribute("aria-invalid");
             contrasenya.removeAttribute("aria-invalid");
 
             let correcte = true;
 
-            // Validar usuari
             if (usuari.value.trim() === "") {
                 errorUsuari.textContent = "Has d'introduir el teu usuari.";
                 usuari.setAttribute("aria-invalid", "true");
                 correcte = false;
             }
 
-            // Validar contrasenya
-            if (contrasenya.value.trim() === "") {
+            if (contrasenya.value === "") {
                 errorContrasenya.textContent = "Has d'introduir la contrasenya.";
                 contrasenya.setAttribute("aria-invalid", "true");
                 correcte = false;
             }
 
-            // Situar el focus al primer camp amb error
             if (!correcte) {
+                event.preventDefault();
+
                 if (usuari.value.trim() === "") {
                     usuari.focus();
                 } else {
                     contrasenya.focus();
                 }
-
-                return;
             }
-
-            // Encara no hi ha connexió amb el servidor
-            resultat.textContent =
-                "Els camps són correctes, però l'inici de sessió encara no està connectat al servidor.";
         });
 
-        // Eliminar errors quan l'usuari modifica els camps
         usuari.addEventListener("input", function () {
             errorUsuari.textContent = "";
             usuari.removeAttribute("aria-invalid");
@@ -284,5 +300,4 @@
     </script>
 
 </body>
-
 </html>

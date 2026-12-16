@@ -192,12 +192,12 @@ try {
 
                 <div class="flex items-center gap-2 max-[30rem]:flex-col">
 
-                    <a href="login.html"
+                    <a href="login.php"
                         class="rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
                         Inicia la sessió
                     </a>
 
-                    <a href="register.html"
+                    <a href="register.php"
                         class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
                         Registra't
                     </a>

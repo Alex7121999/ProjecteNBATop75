@@ -27,14 +27,14 @@ require_once __DIR__ . '/../../controladors/ControladorJugadors.php';
 
         <div class="mx-auto flex max-w-[120rem] flex-wrap items-center justify-between gap-5 px-6 py-3">
 
-            <a href="../../Inici.html" aria-label="Tornar a l'inici">
+            <a href="../../Inici.php" aria-label="Tornar a l'inici">
                 <img src="../../img/images.jpg"
                     alt="Logotip NBA"
                     class="h-14 rounded-xl">
             </a>
 
             <nav class="flex flex-wrap items-center justify-center gap-6">
-                <a href="../../Inici.html"
+                <a href="../../Inici.php"
                     class="text-lg font-semibold text-[#384964] transition hover:text-[#FF002F]">
                     Inici
                 </a>
@@ -44,7 +44,7 @@ require_once __DIR__ . '/../../controladors/ControladorJugadors.php';
                 </span>
             </nav>
 
-            <a href="../../Inici.html"
+            <a href="../../Inici.php"
                 class="rounded-md bg-[#17408B] px-5 py-2 font-semibold text-white transition hover:bg-[#3A6AA7]">
                 Tornar a NBA Top 75
             </a>

@@ -1,3 +1,34 @@
+
+<?php
+$missatgeError = '';
+
+if (isset($_GET['error'])) {
+    switch ($_GET['error']) {
+        case 'camps_buits':
+            $missatgeError = "Has d'omplir tots els camps.";
+            break;
+        case 'usuari_invalid':
+            $missatgeError = 'El nom d’usuari ha de tenir entre 3 i 50 caràcters.';
+            break;
+        case 'correu_invalid':
+            $missatgeError = 'Introdueix una adreça de correu electrònic vàlida.';
+            break;
+        case 'contrasenya_curta':
+            $missatgeError = 'La contrasenya ha de tenir almenys 8 caràcters.';
+            break;
+        case 'contrasenyes_diferents':
+            $missatgeError = 'Les contrasenyes no coincideixen.';
+            break;
+        case 'usuari_existent':
+            $missatgeError = 'Aquest nom d’usuari o correu ja està registrat.';
+            break;
+        default:
+            $missatgeError = 'S’ha produït un error en el registre. Torna-ho a provar.';
+            break;
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -34,7 +65,6 @@
             left: 0.5rem;
         }
 
-        /* Focus visible per a tots els elements interactius */
         a:focus-visible,
         button:focus-visible,
         input:focus-visible {
@@ -42,7 +72,6 @@
             outline-offset: 0.1875rem;
         }
 
-        /* Respectar la preferència de moviment reduït */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -58,16 +87,13 @@
 
 <body class="m-0 flex min-h-screen flex-col items-center bg-[#ececec] font-['Oswald'] text-black">
 
-    <!-- ENLLAÇ PER SALTAR LA NAVEGACIÓ -->
     <a href="#contingut-principal" class="skip-link">
         Saltar al contingut principal
     </a>
 
-    <!-- CONTINGUT PRINCIPAL -->
     <main id="contingut-principal" tabindex="-1"
         class="flex flex-1 w-full items-center justify-center px-[0.9375rem] py-[0.9375rem]">
 
-        <!-- CONTENIDOR PRINCIPAL -->
         <div
             class="flex min-h-[35rem] w-[75%] max-w-[62.5rem] rounded-[1.5625rem] border-[0.1875rem] border-black bg-white shadow-[0_0.625rem_1.875rem_rgba(0,0,0,0.15)] max-[62rem]:h-auto max-[62rem]:min-h-[32.5rem] max-[62rem]:w-[90%] max-[62rem]:flex-col">
 
@@ -75,26 +101,23 @@
             <section aria-label="Navegació i logotip"
                 class="flex flex-1 flex-col items-center justify-center">
 
-                <!-- LOGO NBA -->
                 <img src="img/images.jpg" alt="Logotip de l'NBA"
                     class="w-[20rem] max-w-[85%] object-contain max-[62rem]:mt-5 max-[62rem]:w-[15.625rem]">
 
-                <!-- BOTONS DE NAVEGACIÓ -->
                 <nav aria-label="Navegació del compte"
                     class="mt-5 flex gap-[0.9375rem] max-[36rem]:flex-col max-[36rem]:gap-[0.625rem]">
 
-                    <a href="login.html"
+                    <a href="login.php"
                         class="rounded-[1.25rem] border-2 border-black bg-[#3A6AA7] px-[1.5625rem] py-[0.625rem] font-bold text-black no-underline transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
                         INICIA LA SESSIÓ
                     </a>
 
-                    <a href="inici.html"
+                    <a href="Inici.php"
                         class="rounded-[1.25rem] border-2 border-black bg-[#3A6AA7] px-[1.5625rem] py-[0.625rem] font-bold text-black no-underline transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
                         TORNAR
                     </a>
 
                 </nav>
-
             </section>
 
             <!-- ZONA DRETA -->
@@ -106,8 +129,20 @@
                     REGISTRE
                 </h1>
 
+                <!-- MISSATGE D'ERROR DEL SERVIDOR -->
+                <?php if ($missatgeError !== ''): ?>
+                    <div role="alert"
+                        class="mb-4 rounded-lg border-2 border-[#B00020] bg-red-50 p-3 text-center text-sm font-bold text-[#B00020]">
+                        <?= htmlspecialchars($missatgeError, ENT_QUOTES, 'UTF-8') ?>
+                    </div>
+                <?php endif; ?>
+
                 <!-- FORMULARI -->
-                <form id="register-form" class="w-full" novalidate>
+                <form id="register-form"
+                    class="w-full"
+                    action="controladors/ControladorUsuaris.php"
+                    method="POST"
+                    novalidate>
 
                     <!-- USUARI -->
                     <label for="user" class="mb-1 ml-[0.625rem] block text-[0.7rem] font-bold">
@@ -165,7 +200,7 @@
                     <p id="email-error" class="mb-2 ml-[0.625rem] text-sm text-[#B00020]"
                         aria-live="polite"></p>
 
-                    <!-- MISSATGE GENERAL D'ERROR -->
+                    <!-- MISSATGE GENERAL -->
                     <p id="form-error" role="alert"
                         class="mb-2 text-center text-sm font-bold text-[#B00020]">
                     </p>
@@ -205,7 +240,6 @@
         const formError = document.getElementById("form-error");
 
         form.addEventListener("submit", function (event) {
-            event.preventDefault();
 
             // Netejar missatges anteriors
             document.querySelectorAll("#register-form input").forEach(input => {
@@ -220,6 +254,7 @@
 
             // Comprovar camps obligatoris
             if (!user.value.trim()) {
+                event.preventDefault();
                 user.setAttribute("aria-invalid", "true");
                 document.getElementById("user-error").textContent =
                     "Introdueix un nom d'usuari.";
@@ -228,6 +263,7 @@
             }
 
             if (!password.value) {
+                event.preventDefault();
                 password.setAttribute("aria-invalid", "true");
                 document.getElementById("password-error").textContent =
                     "Introdueix una contrasenya.";
@@ -236,6 +272,7 @@
             }
 
             if (!repeatPassword.value) {
+                event.preventDefault();
                 repeatPassword.setAttribute("aria-invalid", "true");
                 document.getElementById("repeat-password-error").textContent =
                     "Repeteix la contrasenya.";
@@ -244,6 +281,7 @@
             }
 
             if (!email.value.trim()) {
+                event.preventDefault();
                 email.setAttribute("aria-invalid", "true");
                 document.getElementById("email-error").textContent =
                     "Introdueix el teu correu electrònic.";
@@ -251,8 +289,9 @@
                 return;
             }
 
-            // Comprovar format del correu electrònic
+            // Comprovar format del correu
             if (!email.validity.valid) {
+                event.preventDefault();
                 email.setAttribute("aria-invalid", "true");
                 document.getElementById("email-error").textContent =
                     "Introdueix una adreça de correu electrònic vàlida.";
@@ -260,8 +299,19 @@
                 return;
             }
 
+            // Comprovar longitud mínima de contrasenya
+            if (password.value.length < 8) {
+                event.preventDefault();
+                password.setAttribute("aria-invalid", "true");
+                document.getElementById("password-error").textContent =
+                    "La contrasenya ha de tenir almenys 8 caràcters.";
+                password.focus();
+                return;
+            }
+
             // Comprovar que les contrasenyes coincideixin
             if (password.value !== repeatPassword.value) {
+                event.preventDefault();
                 repeatPassword.setAttribute("aria-invalid", "true");
 
                 document.getElementById("repeat-password-error").textContent =
@@ -271,9 +321,7 @@
                 return;
             }
 
-            // El formulari supera les comprovacions locals
-            formError.textContent =
-                "Les dades són correctes. La creació del compte encara no està connectada al servidor.";
+            // Si tot és correcte, el formulari s'envia al controlador PHP.
         });
 
         // Eliminar l'estat d'error quan l'usuari modifica un camp
@@ -293,5 +341,4 @@
     </script>
 
 </body>
-
 </html>
