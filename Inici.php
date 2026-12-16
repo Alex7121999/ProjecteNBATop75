@@ -1,10 +1,19 @@
+
+<?php
+
+require_once __DIR__ . '/models/Jugador.php';
+
+$modelJugador = new Jugador();
+$jugadors = $modelJugador->obtenirTots();
+
+?>
 <!DOCTYPE html>
 <html lang="ca">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Descobreix els 75 millors jugadors de la història de l'NBA.">
+    <meta name="description" content="Descobreix els 76 jugadors seleccionats per formar part de l'NBA 75th Anniversary Team.">
     <title>NBA Top 75</title>
 
     <!-- Tipografia Oswald -->
@@ -65,13 +74,12 @@
     </a>
 
     <!-- CAPÇALERA -->
-    <!-- CORRECCIÓ: ja no és fixed, ocupa el seu espai natural -->
     <header class="relative z-50 w-full border-b-[0.1875rem] border-[#17408B] bg-[#D2D2D2]">
 
         <div class="mx-auto flex max-w-[120rem] items-center justify-between gap-5 px-5 py-2 max-[62rem]:flex-col">
 
             <!-- LOGO -->
-            <a href="inici.html" class="shrink-0" aria-label="Tornar a l'inici">
+            <a href="Inici.php" class="shrink-0" aria-label="Tornar a l'inici">
                 <img src="img/images.jpg" alt="Logotip de l'NBA"
                     class="h-14 cursor-pointer rounded-[0.9375rem] transition-transform duration-300 hover:scale-105 max-[30rem]:h-12">
             </a>
@@ -82,7 +90,7 @@
                     class="m-0 flex list-none flex-wrap items-center justify-center gap-6 p-0 max-[75rem]:gap-4 max-[48rem]:gap-3">
 
                     <li>
-                        <a href="#"
+                        <a href="#players-grid"
                             class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             Jugadors
                         </a>
@@ -129,12 +137,13 @@
             <!-- CERCADOR I ACCÉS -->
             <div class="flex shrink-0 items-center gap-4 max-[62rem]:flex-wrap max-[62rem]:justify-center">
 
-                <form role="search" aria-label="Cercador de jugadors" action="inici.html" method="get">
+                <form role="search" aria-label="Cercador de jugadors" action="Inici.php" method="get">
                     <label for="cerca-jugadors" class="sr-only">
                         Cerca jugadors
                     </label>
 
                     <input id="cerca-jugadors" name="q" type="search" placeholder="Cerca jugadors..."
+                        value="<?= htmlspecialchars($_GET['q'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         class="w-[11.875rem] max-w-full rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-3 py-2 text-[0.9375rem] focus:border-[#FF002F]">
                 </form>
 
@@ -157,7 +166,6 @@
     </header>
 
     <!-- CONTINGUT PRINCIPAL -->
-    <!-- CORRECCIÓ: eliminat el padding superior de la capçalera fixa -->
     <main id="contingut-principal" tabindex="-1" class="pb-[1.875rem]">
 
         <div
@@ -181,14 +189,14 @@
                         L'NBA és molt més que una lliga de bàsquet: és una competició que ha marcat la història
                         d'aquest esport i que ha vist jugar algunes de les figures més importants de tots els temps.
                         Amb motiu del seu 75è aniversari, l'any 2021 es va presentar l'NBA 75th Anniversary Team,
-                        una selecció dels 75 millors jugadors de la història de la lliga, que reconeix el talent,
-                        la trajectòria i l'impacte de diferents generacions de llegendes del bàsquet.
+                        una selecció oficial de llegendes de la història de la lliga.
                     </p>
 
                     <p class="mb-4">
-                        Des de figures històriques com Michael Jordan, Magic Johnson i Larry Bird fins a estrelles
-                        com LeBron James, Stephen Curry i Kevin Durant, aquesta selecció reuneix jugadors que han
-                        deixat una empremta inesborrable en aquest esport.
+                        La selecció estava prevista per incloure 75 jugadors, però un empat en les votacions
+                        va fer que finalment hi hagués 76 membres. La llista reuneix figures històriques com
+                        Michael Jordan, Magic Johnson i Larry Bird, així com estrelles com LeBron James,
+                        Stephen Curry i Kevin Durant.
                     </p>
 
                     <p class="mb-0 text-[1.375rem]">
@@ -199,9 +207,69 @@
 
                 </div>
 
-                <!-- GRAELLA DE 75 TARGETES -->
-                <div id="players-grid" aria-hidden="true"
+                <!-- GRAELLA DE JUGADORS CARREGATS DES DE MYSQL -->
+                <div id="players-grid"
                     class="mx-auto grid grid-cols-4 gap-5 px-5 max-[68.75rem]:grid-cols-3 max-[48rem]:grid-cols-2 max-[30rem]:grid-cols-1 max-[30rem]:px-2">
+
+                    <?php if (!empty($jugadors)): ?>
+
+                        <?php foreach ($jugadors as $jugador): ?>
+
+                            <article
+                                class="overflow-hidden rounded-[0.625rem] border-[0.1875rem] border-[#17408B] bg-[#D2D2D2] transition duration-200 hover:scale-[1.03] hover:border-[#FF002F]">
+
+                                <a href="vistes/jugadors/detall.php?id=<?= (int) $jugador['id'] ?>"
+                                    class="block text-[#384964] no-underline">
+
+                                    <?php if (!empty($jugador['imatge'])): ?>
+
+                                        <img
+                                            src="<?= htmlspecialchars($jugador['imatge'], ENT_QUOTES, 'UTF-8') ?>"
+                                            alt="<?= htmlspecialchars($jugador['nom'] . ' ' . $jugador['cognoms'], ENT_QUOTES, 'UTF-8') ?>"
+                                            class="h-[12.5rem] w-full object-cover">
+
+                                    <?php else: ?>
+
+                                        <div
+                                            class="flex h-[12.5rem] w-full items-center justify-center bg-[#384964] text-lg font-bold text-white">
+                                            Sense fotografia
+                                        </div>
+
+                                    <?php endif; ?>
+
+                                    <div class="p-3">
+
+                                        <h2 class="text-xl font-bold">
+                                            <?= htmlspecialchars($jugador['nom'] . ' ' . $jugador['cognoms'], ENT_QUOTES, 'UTF-8') ?>
+                                        </h2>
+
+                                        <p class="mt-1 text-base">
+                                            <?= htmlspecialchars($jugador['posicio'], ENT_QUOTES, 'UTF-8') ?>
+                                        </p>
+
+                                    </div>
+
+                                </a>
+                            </article>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <div class="col-span-full rounded-[0.625rem] border-2 border-[#17408B] bg-[#D2D2D2] p-8 text-center">
+
+                            <p class="text-xl font-bold text-[#384964]">
+                                Encara no hi ha jugadors registrats.
+                            </p>
+
+                            <p class="mt-2 text-base text-[#384964]">
+                                Els jugadors apareixeran aquí quan s'hagin afegit a la base de dades.
+                            </p>
+
+                        </div>
+
+                    <?php endif; ?>
+
                 </div>
 
             </section>
@@ -381,21 +449,6 @@
 
         </div>
     </main>
-
-    <!-- CREACIÓ DE LES 75 TARGETES BUIDES -->
-    <script>
-        const grid = document.getElementById("players-grid");
-
-        for (let i = 0; i < 75; i++) {
-            const card = document.createElement("div");
-
-            card.className =
-                "h-[12.5rem] rounded-[0.625rem] border-[0.1875rem] border-[#17408B] bg-[#D2D2D2] " +
-                "transition duration-200 hover:scale-[1.03] hover:border-[#FF002F]";
-
-            grid.appendChild(card);
-        }
-    </script>
 
     <!-- PEU DE PÀGINA -->
     <footer class="w-full bg-[#101010] px-4 py-5 text-center">
