@@ -1,5 +1,8 @@
 
 <?php
+
+require_once __DIR__ . '/php/configuracio.php';
+
 $missatgeError = '';
 
 if (isset($_GET['error'])) {
@@ -7,21 +10,31 @@ if (isset($_GET['error'])) {
         case 'camps_buits':
             $missatgeError = "Has d'omplir tots els camps.";
             break;
+
         case 'usuari_invalid':
             $missatgeError = 'El nom d’usuari ha de tenir entre 3 i 50 caràcters.';
             break;
+
         case 'correu_invalid':
             $missatgeError = 'Introdueix una adreça de correu electrònic vàlida.';
             break;
+
         case 'contrasenya_curta':
             $missatgeError = 'La contrasenya ha de tenir almenys 8 caràcters.';
             break;
+
         case 'contrasenyes_diferents':
             $missatgeError = 'Les contrasenyes no coincideixen.';
             break;
+
         case 'usuari_existent':
             $missatgeError = 'Aquest nom d’usuari o correu ja està registrat.';
             break;
+
+        case 'recaptcha':
+            $missatgeError = 'Has de completar la verificació reCAPTCHA.';
+            break;
+
         default:
             $missatgeError = 'S’ha produït un error en el registre. Torna-ho a provar.';
             break;
@@ -36,6 +49,7 @@ if (isset($_GET['error'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Registra't a NBA Top 75 i crea el teu compte.">
+
     <title>NBA Top 75 - Registre</title>
 
     <!-- Tipografia Oswald -->
@@ -47,7 +61,10 @@ if (isset($_GET['error'])) {
     <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- ESTILS D'ACCESSIBILITAT -->
+    <!-- Google reCAPTCHA v2 -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- ESTILS D'ACCESSIBILITAT I RECAPTCHA -->
     <style>
         .skip-link {
             position: absolute;
@@ -70,6 +87,16 @@ if (isset($_GET['error'])) {
         input:focus-visible {
             outline: 0.1875rem solid #17408B;
             outline-offset: 0.1875rem;
+        }
+
+        /* Reducció de la mida del reCAPTCHA al 60% */
+        .recaptcha-container .g-recaptcha {
+            transform: scale(0.60);
+            transform-origin: center top;
+        }
+
+        .recaptcha-container {
+            height: 48px;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -204,6 +231,14 @@ if (isset($_GET['error'])) {
                     <p id="form-error" role="alert"
                         class="mb-2 text-center text-sm font-bold text-[#FF002F]">
                     </p>
+
+                    <!-- GOOGLE reCAPTCHA v2 -->
+                    <div class="mb-3 flex justify-center recaptcha-container">
+                        <div
+                            class="g-recaptcha"
+                            data-sitekey="<?= htmlspecialchars(RECAPTCHA_SITE_KEY, ENT_QUOTES, 'UTF-8') ?>">
+                        </div>
+                    </div>
 
                     <!-- BOTÓ DE REGISTRE -->
                     <button type="submit"

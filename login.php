@@ -1,27 +1,45 @@
 
 <?php
+
 session_start();
+
+require_once __DIR__ . '/php/configuracio.php';
 
 $missatgeError = '';
 $missatgeCorrecte = '';
 
+// Missatge després de recuperar la contrasenya.
+if (isset($_SESSION['missatge_login'])) {
+    $missatgeCorrecte = $_SESSION['missatge_login'];
+    unset($_SESSION['missatge_login']);
+}
+
+// Errors d'inici de sessió.
 if (isset($_GET['error'])) {
     switch ($_GET['error']) {
         case 'camps_buits':
             $missatgeError = "Has d'introduir l’usuari i la contrasenya.";
             break;
+
         case 'credencials_incorrectes':
             $missatgeError = 'L’usuari o la contrasenya són incorrectes.';
             break;
+
+        case 'recaptcha':
+            $missatgeError = 'Has de completar la verificació reCAPTCHA.';
+            break;
+
         default:
             $missatgeError = 'S’ha produït un error en iniciar sessió.';
             break;
     }
 }
 
+// Registre correcte.
 if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
     $missatgeCorrecte = 'Registre completat correctament. Ja pots iniciar sessió.';
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -31,16 +49,21 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Inicia sessió a NBA Top 75.">
+
     <title>NBA Top 75 - Inici de sessió</title>
 
     <!-- Tipografia Oswald -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google reCAPTCHA v2 -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <style>
         .skip-link {
@@ -63,6 +86,16 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
         input:focus-visible {
             outline: 3px solid #17408B;
             outline-offset: 4px;
+        }
+
+        /* Reducció de la mida del reCAPTCHA */
+        .recaptcha-container .g-recaptcha {
+            transform: scale(0.60);
+            transform-origin: center top;
+        }
+
+        .recaptcha-container {
+            height: 48px;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -125,7 +158,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                     INICI DE SESSIÓ
                 </h1>
 
-                <!-- MISSATGE DE REGISTRE CORRECTE -->
+                <!-- MISSATGE DE CONFIRMACIÓ -->
                 <?php if ($missatgeCorrecte !== ''): ?>
                     <div role="status"
                         class="mb-4 rounded-lg border-2 border-[#3A6AA7] bg-white p-3 text-center text-sm font-bold text-[#17408B]">
@@ -194,10 +227,18 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                     <!-- RECUPERAR CONTRASENYA -->
                     <div class="mb-4 text-left">
-                        <a href="#"
+                        <a href="recuperar_contrasenya.php"
                             class="text-[0.8rem] text-[#17408B] underline transition-colors duration-300 hover:text-[#FF002F]">
                             Has oblidat la contrasenya?
                         </a>
+                    </div>
+
+                    <!-- GOOGLE reCAPTCHA v2 -->
+                    <div class="mb-3 flex justify-center recaptcha-container">
+                        <div
+                            class="g-recaptcha"
+                            data-sitekey="<?= htmlspecialchars(RECAPTCHA_SITE_KEY, ENT_QUOTES, 'UTF-8') ?>">
+                        </div>
                     </div>
 
                     <!-- BOTÓ D'ACCÉS -->
