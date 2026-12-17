@@ -236,6 +236,88 @@ class Usuari
             ':usuari_id' => $usuariId
         ]);
     }
+
+    // ==========================================
+    // AUTENTICACIÓ SOCIAL: GOOGLE I APPLE
+    // ==========================================
+
+    // Obtenir un usuari mitjançant el seu compte social
+    public function obtenirPerCompteSocial($proveidor, $idProveidor)
+    {
+        $consulta = "SELECT usuaris.id, usuaris.nom_usuari, usuaris.correu
+                     FROM usuaris
+                     INNER JOIN usuaris_socials
+                     ON usuaris.id = usuaris_socials.usuari_id
+                     WHERE usuaris_socials.proveidor = :proveidor
+                     AND usuaris_socials.id_proveidor = :id_proveidor";
+
+        $stmt = $this->connexio->prepare($consulta);
+
+        $stmt->execute([
+            ':proveidor' => $proveidor,
+            ':id_proveidor' => $idProveidor
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Vincular un compte social a un usuari existent
+    public function vincularCompteSocial($usuariId, $proveidor, $idProveidor)
+    {
+        $consulta = "INSERT INTO usuaris_socials
+                     (usuari_id, proveidor, id_proveidor)
+                     VALUES
+                     (:usuari_id, :proveidor, :id_proveidor)";
+
+        $stmt = $this->connexio->prepare($consulta);
+
+        return $stmt->execute([
+            ':usuari_id' => $usuariId,
+            ':proveidor' => $proveidor,
+            ':id_proveidor' => $idProveidor
+        ]);
+    }
+
+    // Crear un usuari nou mitjançant autenticació social
+    public function crearUsuariSocial($nomUsuari, $correu, $proveidor, $idProveidor)
+    {
+        try {
+            $this->connexio->beginTransaction();
+
+            $consulta = "INSERT INTO usuaris
+                         (nom_usuari, correu, contrasenya_hash, social_provider)
+                         VALUES
+                         (:nom_usuari, :correu, NULL, :proveidor)";
+
+            $stmt = $this->connexio->prepare($consulta);
+
+            $stmt->execute([
+                ':nom_usuari' => $nomUsuari,
+                ':correu' => $correu,
+                ':proveidor' => $proveidor
+            ]);
+
+            $usuariId = $this->connexio->lastInsertId();
+
+            $this->vincularCompteSocial(
+                $usuariId,
+                $proveidor,
+                $idProveidor
+            );
+
+            $this->connexio->commit();
+
+            return $usuariId;
+
+        } catch (PDOException $e) {
+
+            if ($this->connexio->inTransaction()) {
+                $this->connexio->rollBack();
+            }
+
+            throw $e;
+        }
+    }
 }
 
 ?>

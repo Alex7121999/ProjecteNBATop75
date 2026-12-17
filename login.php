@@ -29,6 +29,14 @@ if (isset($_GET['error'])) {
             $missatgeError = 'Has de completar la verificació reCAPTCHA.';
             break;
 
+        case 'compte_existent':
+            $missatgeError = 'Aquest correu ja està registrat. Inicia sessió amb el teu compte habitual.';
+            break;
+
+        case 'google':
+            $missatgeError = 'No s’ha pogut iniciar sessió amb Google. Torna-ho a provar.';
+            break;
+
         default:
             $missatgeError = 'S’ha produït un error en iniciar sessió.';
             break;
@@ -267,15 +275,17 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                 <!-- AUTENTICACIÓ AMB GOOGLE I APPLE -->
                 <div class="flex justify-center gap-[0.9375rem]">
 
-                    <button type="button"
+                    <!-- GOOGLE -->
+                    <a href="controladors/ControladorSocial.php"
                         aria-label="Inicia la sessió amb Google"
                         class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#D2D2D2]">
 
                         <img src="img/logogoogle.png" alt=""
                             class="h-[1.5625rem] w-[1.5625rem] object-contain">
 
-                    </button>
+                    </a>
 
+                    <!-- APPLE -->
                     <button type="button"
                         aria-label="Inicia la sessió amb Apple"
                         class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#D2D2D2]">

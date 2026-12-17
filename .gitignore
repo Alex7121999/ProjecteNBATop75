@@ -4,4 +4,5 @@ php/configuracio.php
 # Fitxers temporals
 *.log
 .DS_Store
-Thumbs.db
+Thumbs.dbvendor/ 
+/vendor/
