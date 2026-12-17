@@ -1,4 +1,3 @@
-
 <?php
 // Recuperem les dades introduïdes per l'usuari per mantenir-les si hi ha errors.
 $nom = htmlspecialchars($dades['nom'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -34,13 +33,13 @@ $missatgeInfo = $missatgeInfo ?? '';
     <header class="w-full border-b-[0.1875rem] border-[#17408B] bg-[#D2D2D2]">
         <div class="mx-auto flex max-w-[120rem] items-center justify-between gap-5 px-5 py-3">
 
-            <a href="Inici.html" class="shrink-0" aria-label="Tornar a l'inici">
+            <a href="Inici.php" class="shrink-0" aria-label="Tornar a l'inici">
                 <img src="img/images.jpg" alt="Logotip de l'NBA"
                     class="h-14 rounded-[0.9375rem]">
             </a>
 
             <nav aria-label="Navegació principal">
-                <a href="Inici.html"
+                <a href="Inici.php"
                     class="text-[1.125rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                     Tornar a l'inici
                 </a>
@@ -67,7 +66,7 @@ $missatgeInfo = $missatgeInfo ?? '';
 
             <!-- MISSATGES D'ERROR O CONFIRMACIÓ -->
             <?php if (!empty($errors)): ?>
-                <div class="mb-5 rounded-md border-2 border-red-600 bg-white p-4 text-red-700">
+                <div class="mb-5 rounded-md border-2 border-[#FF002F] bg-white p-4 text-[#384964]">
                     <p class="mb-2 font-bold">S'han trobat els errors següents:</p>
                     <ul class="list-inside list-disc">
                         <?php foreach ($errors as $error): ?>
@@ -140,8 +139,8 @@ $missatgeInfo = $missatgeInfo ?? '';
     </main>
 
     <!-- PEU DE PÀGINA -->
-    <footer class="mt-auto w-full bg-[#101010] px-4 py-5 text-center">
-        <p class="text-sm text-gray-400">
+    <footer class="mt-auto w-full bg-[#000000] px-4 py-5 text-center">
+        <p class="text-sm text-[#D2D2D2]">
             © 2026 NBA Top 75. Tots els drets reservats.
         </p>
     </footer>

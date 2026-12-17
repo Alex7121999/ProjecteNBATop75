@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -48,9 +49,9 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
             left: 1rem;
             z-index: 100;
             padding: 0.75rem 1rem;
-            background: white;
-            color: black;
-            border: 2px solid black;
+            background: #FFFFFF;
+            color: #000000;
+            border: 2px solid #000000;
         }
 
         .skip-link:focus {
@@ -77,7 +78,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
     </style>
 </head>
 
-<body class="m-0 flex min-h-screen flex-col items-center bg-[#ececec] font-['Oswald'] text-black">
+<body class="m-0 flex min-h-screen flex-col items-center bg-[#D2D2D2] font-['Oswald'] text-black">
 
     <!-- ENLLAÇ PER SALTAR AL CONTINGUT -->
     <a href="#contingut" class="skip-link">
@@ -89,7 +90,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
         class="flex flex-1 w-full items-center justify-center px-[0.9375rem] py-[0.9375rem]">
 
         <div
-            class="flex min-h-[32.5rem] w-[80%] max-w-[62.5rem] rounded-[1.5625rem] border-[0.1875rem] border-black bg-white shadow-[0_0.625rem_1.875rem_rgba(0,0,0,0.15)] max-[62rem]:w-[90%] max-[62rem]:flex-col">
+            class="flex min-h-[32.5rem] w-[80%] max-w-[62.5rem] rounded-[1.5625rem] border-[0.1875rem] border-black bg-white shadow-[0_0.625rem_1.875rem_#384964] max-[62rem]:w-[90%] max-[62rem]:flex-col">
 
             <!-- ZONA ESQUERRA -->
             <section aria-label="Navegació principal"
@@ -127,7 +128,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                 <!-- MISSATGE DE REGISTRE CORRECTE -->
                 <?php if ($missatgeCorrecte !== ''): ?>
                     <div role="status"
-                        class="mb-4 rounded-lg border-2 border-green-700 bg-green-50 p-3 text-center text-sm font-bold text-green-800">
+                        class="mb-4 rounded-lg border-2 border-[#3A6AA7] bg-white p-3 text-center text-sm font-bold text-[#17408B]">
                         <?= htmlspecialchars($missatgeCorrecte, ENT_QUOTES, 'UTF-8') ?>
                     </div>
                 <?php endif; ?>
@@ -135,7 +136,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                 <!-- MISSATGE D'ERROR DEL SERVIDOR -->
                 <?php if ($missatgeError !== ''): ?>
                     <div role="alert"
-                        class="mb-4 rounded-lg border-2 border-[#B00020] bg-red-50 p-3 text-center text-sm font-bold text-[#B00020]">
+                        class="mb-4 rounded-lg border-2 border-[#FF002F] bg-white p-3 text-center text-sm font-bold text-[#FF002F]">
                         <?= htmlspecialchars($missatgeError, ENT_QUOTES, 'UTF-8') ?>
                     </div>
                 <?php endif; ?>
@@ -157,9 +158,9 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                         autocomplete="username"
                         required
                         aria-describedby="error-user"
-                        class="mb-1 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B] focus:outline-none">
+                        class="mb-1 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B] focus:outline-none">
 
-                    <p id="error-user" class="mb-3 ml-2 text-sm font-bold text-[#b00020]"
+                    <p id="error-user" class="mb-3 ml-2 text-sm font-bold text-[#FF002F]"
                         aria-live="polite"></p>
 
                     <!-- CONTRASENYA -->
@@ -172,9 +173,9 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                         autocomplete="current-password"
                         required
                         aria-describedby="error-password"
-                        class="mb-1 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B] focus:outline-none">
+                        class="mb-1 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B] focus:outline-none">
 
-                    <p id="error-password" class="mb-3 ml-2 text-sm font-bold text-[#b00020]"
+                    <p id="error-password" class="mb-3 ml-2 text-sm font-bold text-[#FF002F]"
                         aria-live="polite"></p>
 
                     <!-- RECORDAR-ME -->
@@ -194,14 +195,14 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                     <!-- RECUPERAR CONTRASENYA -->
                     <div class="mb-4 text-left">
                         <a href="#"
-                            class="text-[0.8rem] text-[#17408B] underline transition-colors duration-300 hover:text-[#b00020]">
+                            class="text-[0.8rem] text-[#17408B] underline transition-colors duration-300 hover:text-[#FF002F]">
                             Has oblidat la contrasenya?
                         </a>
                     </div>
 
                     <!-- BOTÓ D'ACCÉS -->
                     <button type="submit"
-                        class="mx-auto mt-[0.625rem] block cursor-pointer rounded-[1.25rem] border-2 border-black bg-[#ff002f] px-[1.875rem] py-[0.625rem] text-[0.9rem] font-bold text-black transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
+                        class="mx-auto mt-[0.625rem] block cursor-pointer rounded-[1.25rem] border-2 border-black bg-[#FF002F] px-[1.875rem] py-[0.625rem] text-[0.9rem] font-bold text-black transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
 
                         INICIA LA SESSIÓ
 
@@ -212,13 +213,13 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
                 <!-- SEPARADOR -->
                 <div class="my-6 flex items-center gap-3" aria-hidden="true">
 
-                    <div class="h-px flex-1 bg-gray-400"></div>
+                    <div class="h-px flex-1 bg-[#384964]"></div>
 
-                    <span class="text-[0.75rem] font-bold text-gray-600">
+                    <span class="text-[0.75rem] font-bold text-[#384964]">
                         O INICIA LA SESSIÓ AMB
                     </span>
 
-                    <div class="h-px flex-1 bg-gray-400"></div>
+                    <div class="h-px flex-1 bg-[#384964]"></div>
 
                 </div>
 
@@ -227,7 +228,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                     <button type="button"
                         aria-label="Inicia la sessió amb Google"
-                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
+                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#D2D2D2]">
 
                         <img src="img/logogoogle.png" alt=""
                             class="h-[1.5625rem] w-[1.5625rem] object-contain">
@@ -236,7 +237,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                     <button type="button"
                         aria-label="Inicia la sessió amb Apple"
-                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#ececec]">
+                        class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#D2D2D2]">
 
                         <img src="img/logoappel.png" alt=""
                             class="h-[1.5625rem] w-[1.5625rem] object-contain">
@@ -252,8 +253,8 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
     </main>
 
     <!-- FOOTER -->
-    <footer class="w-full bg-[#101010] px-4 py-5 text-center">
-        <p class="text-sm text-gray-400">
+    <footer class="w-full bg-black px-4 py-5 text-center">
+        <p class="text-sm text-[#D2D2D2]">
             © 2026 NBA Top 75. Tots els drets reservats.
         </p>
     </footer>

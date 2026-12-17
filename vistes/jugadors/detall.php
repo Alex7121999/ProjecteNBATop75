@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../../controladors/ControladorJugadors.php';
 
@@ -30,7 +29,7 @@ if (!empty($jugador['video_url'])) {
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-[#F4F4F4] text-[#384964] min-h-screen">
+<body class="bg-[#D2D2D2] text-[#384964] min-h-screen">
 
     <main class="max-w-6xl mx-auto px-6 py-10">
 
@@ -44,7 +43,7 @@ if (!empty($jugador['video_url'])) {
                 <?php if (!empty($jugador['imatge'])): ?>
                     <img src="../../<?= htmlspecialchars($jugador['imatge']) ?>"
                          alt="<?= htmlspecialchars($jugador['nom'] . ' ' . $jugador['cognoms']) ?>"
-                         class="w-full max-h-[550px] object-cover rounded-2xl shadow-lg">
+                         class="w-full max-h-[550px] object-cover rounded-2xl">
                 <?php else: ?>
                     <div class="bg-[#D2D2D2] rounded-2xl h-80 flex items-center justify-center">
                         Sense fotografia
@@ -104,7 +103,7 @@ if (!empty($jugador['video_url'])) {
 
             <h2 class="text-2xl font-bold mb-4 text-[#17408B]">Biografia</h2>
 
-            <div class="bg-white border border-[#D2D2D2] rounded-xl p-6 leading-relaxed shadow-sm">
+            <div class="bg-white border border-[#D2D2D2] rounded-xl p-6 leading-relaxed">
                 <?= nl2br(htmlspecialchars($jugador['biografia'] ?? 'Sense biografia disponible.')) ?>
             </div>
 
@@ -127,7 +126,7 @@ if (!empty($jugador['video_url'])) {
 
                 <?php foreach ($palmares as $nom => $valor): ?>
 
-                    <div class="bg-white border border-[#D2D2D2] rounded-xl p-5 text-center shadow-sm">
+                    <div class="bg-white border border-[#D2D2D2] rounded-xl p-5 text-center">
                         <p class="text-3xl font-bold text-[#FF002F]">
                             <?= htmlspecialchars((string) $valor) ?>
                         </p>
@@ -163,7 +162,7 @@ if (!empty($jugador['video_url'])) {
 
                 <?php foreach ($estadistiques as $nom => $valor): ?>
 
-                    <div class="bg-white border border-[#D2D2D2] rounded-xl p-5 text-center shadow-sm">
+                    <div class="bg-white border border-[#D2D2D2] rounded-xl p-5 text-center">
                         <p class="text-3xl font-bold text-[#17408B]">
                             <?= number_format((int) $valor, 0, ',', '.') ?>
                         </p>
@@ -184,7 +183,7 @@ if (!empty($jugador['video_url'])) {
 
                 <h2 class="text-2xl font-bold mb-6 text-[#17408B]">Highlights</h2>
 
-                <div class="aspect-video rounded-xl overflow-hidden shadow-lg">
+                <div class="aspect-video rounded-xl overflow-hidden">
                     <iframe
                         src="<?= htmlspecialchars($videoEmbed) ?>"
                         title="Highlights del jugador"

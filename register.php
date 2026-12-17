@@ -56,7 +56,7 @@ if (isset($_GET['error'])) {
             z-index: 100;
             padding: 0.75rem 1rem;
             color: #000000;
-            background: #ffffff;
+            background: #FFFFFF;
             border: 2px solid #17408B;
             border-radius: 0.5rem;
         }
@@ -85,7 +85,7 @@ if (isset($_GET['error'])) {
     </style>
 </head>
 
-<body class="m-0 flex min-h-screen flex-col items-center bg-[#ececec] font-['Oswald'] text-black">
+<body class="m-0 flex min-h-screen flex-col items-center bg-[#D2D2D2] font-['Oswald'] text-black">
 
     <a href="#contingut-principal" class="skip-link">
         Saltar al contingut principal
@@ -95,7 +95,7 @@ if (isset($_GET['error'])) {
         class="flex flex-1 w-full items-center justify-center px-[0.9375rem] py-[0.9375rem]">
 
         <div
-            class="flex min-h-[35rem] w-[75%] max-w-[62.5rem] rounded-[1.5625rem] border-[0.1875rem] border-black bg-white shadow-[0_0.625rem_1.875rem_rgba(0,0,0,0.15)] max-[62rem]:h-auto max-[62rem]:min-h-[32.5rem] max-[62rem]:w-[90%] max-[62rem]:flex-col">
+            class="flex min-h-[35rem] w-[75%] max-w-[62.5rem] rounded-[1.5625rem] border-[0.1875rem] border-black bg-white shadow-[0_0.625rem_1.875rem_#384964] max-[62rem]:h-auto max-[62rem]:min-h-[32.5rem] max-[62rem]:w-[90%] max-[62rem]:flex-col">
 
             <!-- ZONA ESQUERRA -->
             <section aria-label="Navegació i logotip"
@@ -132,7 +132,7 @@ if (isset($_GET['error'])) {
                 <!-- MISSATGE D'ERROR DEL SERVIDOR -->
                 <?php if ($missatgeError !== ''): ?>
                     <div role="alert"
-                        class="mb-4 rounded-lg border-2 border-[#B00020] bg-red-50 p-3 text-center text-sm font-bold text-[#B00020]">
+                        class="mb-4 rounded-lg border-2 border-[#FF002F] bg-white p-3 text-center text-sm font-bold text-[#FF002F]">
                         <?= htmlspecialchars($missatgeError, ENT_QUOTES, 'UTF-8') ?>
                     </div>
                 <?php endif; ?>
@@ -153,9 +153,9 @@ if (isset($_GET['error'])) {
                         placeholder="Introdueix el teu usuari"
                         autocomplete="username" required
                         aria-describedby="user-error"
-                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B]">
+                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B]">
 
-                    <p id="user-error" class="mb-2 ml-[0.625rem] text-sm text-[#B00020]"
+                    <p id="user-error" class="mb-2 ml-[0.625rem] text-sm text-[#FF002F]"
                         aria-live="polite"></p>
 
                     <!-- CONTRASENYA -->
@@ -167,9 +167,9 @@ if (isset($_GET['error'])) {
                         placeholder="Introdueix la contrasenya"
                         autocomplete="new-password" required
                         aria-describedby="password-error"
-                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B]">
+                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B]">
 
-                    <p id="password-error" class="mb-2 ml-[0.625rem] text-sm text-[#B00020]"
+                    <p id="password-error" class="mb-2 ml-[0.625rem] text-sm text-[#FF002F]"
                         aria-live="polite"></p>
 
                     <!-- REPETIR CONTRASENYA -->
@@ -181,9 +181,9 @@ if (isset($_GET['error'])) {
                         placeholder="Torna a introduir la contrasenya"
                         autocomplete="new-password" required
                         aria-describedby="repeat-password-error"
-                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B]">
+                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B]">
 
-                    <p id="repeat-password-error" class="mb-2 ml-[0.625rem] text-sm text-[#B00020]"
+                    <p id="repeat-password-error" class="mb-2 ml-[0.625rem] text-sm text-[#FF002F]"
                         aria-live="assertive"></p>
 
                     <!-- CORREU ELECTRÒNIC -->
@@ -195,19 +195,19 @@ if (isset($_GET['error'])) {
                         placeholder="Introdueix el teu correu electrònic"
                         autocomplete="email" required
                         aria-describedby="email-error"
-                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#d2d2d2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#555] focus:border-[#17408B]">
+                        class="mb-3 h-[3rem] w-full rounded-[1.25rem] border-2 border-black bg-[#D2D2D2] px-[0.9375rem] py-[0.625rem] text-[0.9rem] placeholder:text-[#384964] focus:border-[#17408B]">
 
-                    <p id="email-error" class="mb-2 ml-[0.625rem] text-sm text-[#B00020]"
+                    <p id="email-error" class="mb-2 ml-[0.625rem] text-sm text-[#FF002F]"
                         aria-live="polite"></p>
 
                     <!-- MISSATGE GENERAL -->
                     <p id="form-error" role="alert"
-                        class="mb-2 text-center text-sm font-bold text-[#B00020]">
+                        class="mb-2 text-center text-sm font-bold text-[#FF002F]">
                     </p>
 
                     <!-- BOTÓ DE REGISTRE -->
                     <button type="submit"
-                        class="mx-auto mt-[0.625rem] block cursor-pointer rounded-[1.25rem] border-2 border-black bg-[#ff002f] px-[1.875rem] py-[0.625rem] text-[0.9rem] font-bold text-black transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
+                        class="mx-auto mt-[0.625rem] block cursor-pointer rounded-[1.25rem] border-2 border-black bg-[#FF002F] px-[1.875rem] py-[0.625rem] text-[0.9rem] font-bold text-black transition-colors duration-300 hover:bg-[#17408B] hover:text-white">
 
                         REGISTRA'T
 
@@ -222,8 +222,8 @@ if (isset($_GET['error'])) {
     </main>
 
     <!-- FOOTER -->
-    <footer class="w-full bg-[#101010] px-4 py-5 text-center">
-        <p class="text-sm text-gray-400">
+    <footer class="w-full bg-black px-4 py-5 text-center">
+        <p class="text-sm text-[#D2D2D2]">
             © 2026 NBA Top 75. Tots els drets reservats.
         </p>
     </footer>
