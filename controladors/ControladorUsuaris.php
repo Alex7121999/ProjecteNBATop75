@@ -125,7 +125,6 @@ try {
     // Redirigir al login quan el registre sigui correcte.
     header('Location: ../login.php?registre=correcte');
     exit;
-
 } catch (PDOException $e) {
 
     // Gestionar possibles duplicats de la base de dades.

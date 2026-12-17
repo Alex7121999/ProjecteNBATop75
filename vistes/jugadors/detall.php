@@ -42,8 +42,8 @@ if (!empty($jugador['video_url'])) {
             <div>
                 <?php if (!empty($jugador['imatge'])): ?>
                     <img src="../../<?= htmlspecialchars($jugador['imatge']) ?>"
-                         alt="<?= htmlspecialchars($jugador['nom'] . ' ' . $jugador['cognoms']) ?>"
-                         class="w-full max-h-[550px] object-cover rounded-2xl">
+                        alt="<?= htmlspecialchars($jugador['nom'] . ' ' . $jugador['cognoms']) ?>"
+                        class="w-full max-h-[550px] object-cover rounded-2xl">
                 <?php else: ?>
                     <div class="bg-[#D2D2D2] rounded-2xl h-80 flex items-center justify-center">
                         Sense fotografia
@@ -199,4 +199,5 @@ if (!empty($jugador['video_url'])) {
     </main>
 
 </body>
+
 </html>

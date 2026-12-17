@@ -101,7 +101,6 @@ try {
     $mail->send();
 
     $missatgeInfo = 'El missatge s’ha enviat correctament.';
-
 } catch (Exception $e) {
     $missatgeInfo = 'No s’ha pogut enviar el missatge. Revisa la configuració SMTP.';
 }

@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/php/configuracio.php';
@@ -100,6 +99,7 @@ if (isset($_GET['error'])) {
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -274,7 +274,7 @@ if (isset($_GET['error'])) {
 
         const formError = document.getElementById("form-error");
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", function(event) {
 
             // Netejar missatges anteriors
             document.querySelectorAll("#register-form input").forEach(input => {
@@ -361,7 +361,7 @@ if (isset($_GET['error'])) {
 
         // Eliminar l'estat d'error quan l'usuari modifica un camp
         document.querySelectorAll("#register-form input").forEach(input => {
-            input.addEventListener("input", function () {
+            input.addEventListener("input", function() {
                 this.removeAttribute("aria-invalid");
 
                 const error = document.getElementById(this.id + "-error");
@@ -376,4 +376,5 @@ if (isset($_GET['error'])) {
     </script>
 
 </body>
+
 </html>

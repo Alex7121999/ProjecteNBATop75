@@ -13,9 +13,6 @@ try {
     );
 
     $connexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
 } catch (PDOException $e) {
     die("Error de connexió: " . $e->getMessage());
 }
-
-?>

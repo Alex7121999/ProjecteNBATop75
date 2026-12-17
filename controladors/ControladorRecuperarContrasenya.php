@@ -43,7 +43,8 @@ $usuari = $usuariModel->obtenirPerCorreu($correu);
 $_SESSION['missatge_recuperacio'] =
     'Si el correu està associat a un compte, rebràs un missatge amb les instruccions de recuperació.';
 
-if ($usuari) {
+// Només permetre la recuperació als comptes tradicionals.
+if ($usuari && empty($usuari['social_provider'])) {
 
     try {
 
@@ -95,7 +96,7 @@ if ($usuari) {
             <h2>Recuperació de contrasenya</h2>
 
             <p>Hola ' .
-                htmlspecialchars($usuari['nom_usuari'], ENT_QUOTES, 'UTF-8') .
+            htmlspecialchars($usuari['nom_usuari'], ENT_QUOTES, 'UTF-8') .
             ',</p>
 
             <p>Has sol·licitat recuperar la contrasenya del teu compte de NBA Top 75.</p>
@@ -117,12 +118,10 @@ if ($usuari) {
             . "\nL'enllaç caducarà al cap d'una hora.";
 
         $mail->send();
-
     } catch (Exception $e) {
 
         // Registrar l'error sense mostrar informació tècnica a l'usuari.
         error_log('Error enviant el correu de recuperació: ' . $e->getMessage());
-
     } catch (Throwable $e) {
 
         error_log('Error en la recuperació de contrasenya: ' . $e->getMessage());

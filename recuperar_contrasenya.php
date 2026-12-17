@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -57,6 +56,7 @@ if (isset($_SESSION['missatge_recuperacio'])) {
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -197,14 +197,13 @@ if (isset($_SESSION['missatge_recuperacio'])) {
 
     <!-- VALIDACIÓ DEL FORMULARI -->
     <script>
-
         const formulari = document.getElementById("recuperacio-form");
 
         const correu = document.getElementById("correu");
 
         const errorCorreu = document.getElementById("error-correu");
 
-        formulari.addEventListener("submit", function (event) {
+        formulari.addEventListener("submit", function(event) {
 
             errorCorreu.textContent = "";
 
@@ -240,15 +239,15 @@ if (isset($_SESSION['missatge_recuperacio'])) {
 
         });
 
-        correu.addEventListener("input", function () {
+        correu.addEventListener("input", function() {
 
             errorCorreu.textContent = "";
 
             correu.removeAttribute("aria-invalid");
 
         });
-
     </script>
 
 </body>
+
 </html>

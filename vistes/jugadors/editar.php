@@ -152,8 +152,8 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
         <div class="max-w-5xl mx-auto flex items-center gap-4">
 
             <img src="../../img/images.jpg"
-                 alt="NBA Top 75"
-                 class="w-14 h-14 object-contain">
+                alt="NBA Top 75"
+                class="w-14 h-14 object-contain">
 
             <div>
                 <h1 class="text-2xl md:text-3xl font-bold text-[#17408B]">
@@ -207,11 +207,11 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
         <?php endif; ?>
 
         <form action="../../controladors/ControladorJugadors.php"
-              method="POST"
-              class="space-y-6">
+            method="POST"
+            class="space-y-6">
 
             <input type="hidden" name="id"
-                   value="<?= (int) $jugador['id'] ?>">
+                value="<?= (int) $jugador['id'] ?>">
 
             <!-- INFORMACIÓ PERSONAL -->
 
@@ -227,16 +227,16 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                         <label for="nom" class="etiqueta">Nom</label>
 
                         <input type="text" id="nom" name="nom"
-                               value="<?= htmlspecialchars($jugador['nom']) ?>"
-                               required class="camp">
+                            value="<?= htmlspecialchars($jugador['nom']) ?>"
+                            required class="camp">
                     </div>
 
                     <div>
                         <label for="cognoms" class="etiqueta">Cognoms</label>
 
                         <input type="text" id="cognoms" name="cognoms"
-                               value="<?= htmlspecialchars($jugador['cognoms']) ?>"
-                               required class="camp">
+                            value="<?= htmlspecialchars($jugador['cognoms']) ?>"
+                            required class="camp">
                     </div>
 
                     <div>
@@ -266,9 +266,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                         </label>
 
                         <input type="number" id="any_naixement"
-                               name="any_naixement"
-                               value="<?= htmlspecialchars($jugador['any_naixement'] ?? '') ?>"
-                               min="1900" max="2100" class="camp">
+                            name="any_naixement"
+                            value="<?= htmlspecialchars($jugador['any_naixement'] ?? '') ?>"
+                            min="1900" max="2100" class="camp">
                     </div>
 
                     <div>
@@ -277,9 +277,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                         </label>
 
                         <input type="text" id="nacionalitat"
-                               name="nacionalitat"
-                               value="<?= htmlspecialchars($jugador['nacionalitat'] ?? '') ?>"
-                               class="camp">
+                            name="nacionalitat"
+                            value="<?= htmlspecialchars($jugador['nacionalitat'] ?? '') ?>"
+                            class="camp">
                     </div>
 
                     <div>
@@ -288,9 +288,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                         </label>
 
                         <input type="number" id="ordre_alfabetic"
-                               name="ordre_alfabetic"
-                               value="<?= (int) $jugador['ordre_alfabetic'] ?>"
-                               min="1" max="76" required class="camp">
+                            name="ordre_alfabetic"
+                            value="<?= (int) $jugador['ordre_alfabetic'] ?>"
+                            min="1" max="76" required class="camp">
                     </div>
 
                 </div>
@@ -301,7 +301,7 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                     </label>
 
                     <textarea id="biografia" name="biografia" rows="5"
-                              class="camp resize-y"><?= htmlspecialchars($jugador['biografia'] ?? '') ?></textarea>
+                        class="camp resize-y"><?= htmlspecialchars($jugador['biografia'] ?? '') ?></textarea>
                 </div>
 
                 <div class="mt-5">
@@ -310,8 +310,8 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                     </label>
 
                     <input type="text" id="imatge" name="imatge"
-                           value="<?= htmlspecialchars($jugador['imatge'] ?? '') ?>"
-                           class="camp">
+                        value="<?= htmlspecialchars($jugador['imatge'] ?? '') ?>"
+                        class="camp">
                 </div>
 
                 <div class="mt-5">
@@ -320,8 +320,8 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                     </label>
 
                     <input type="url" id="video_url" name="video_url"
-                           value="<?= htmlspecialchars($jugador['video_url'] ?? '') ?>"
-                           class="camp">
+                        value="<?= htmlspecialchars($jugador['video_url'] ?? '') ?>"
+                        class="camp">
                 </div>
 
             </section>
@@ -357,9 +357,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                             <label class="equip-checkbox">
 
                                 <input type="checkbox"
-                                       name="equips[]"
-                                       value="<?= $equipId ?>"
-                                       <?= $seleccionat ? 'checked' : '' ?>>
+                                    name="equips[]"
+                                    value="<?= $equipId ?>"
+                                    <?= $seleccionat ? 'checked' : '' ?>>
 
                                 <span>
                                     <?= htmlspecialchars($equip['nom']) ?>
@@ -401,9 +401,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                             </label>
 
                             <input type="number" id="<?= $camp ?>"
-                                   name="<?= $camp ?>"
-                                   value="<?= (int) $jugador[$camp] ?>"
-                                   min="0" class="camp">
+                                name="<?= $camp ?>"
+                                value="<?= (int) $jugador[$camp] ?>"
+                                min="0" class="camp">
                         </div>
 
                     <?php endforeach; ?>
@@ -411,9 +411,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                     <div class="flex items-center gap-3 mt-2">
 
                         <input type="checkbox" id="salo_fama"
-                               name="salo_fama" value="1"
-                               <?= $jugador['salo_fama'] ? 'checked' : '' ?>
-                               class="w-5 h-5 accent-[#17408B]">
+                            name="salo_fama" value="1"
+                            <?= $jugador['salo_fama'] ? 'checked' : '' ?>
+                            class="w-5 h-5 accent-[#17408B]">
 
                         <label for="salo_fama">
                             Pertany al Saló de la Fama
@@ -456,9 +456,9 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
                             </label>
 
                             <input type="number" id="<?= $camp ?>"
-                                   name="<?= $camp ?>"
-                                   value="<?= (int) $jugador[$camp] ?>"
-                                   min="0" class="camp">
+                                name="<?= $camp ?>"
+                                value="<?= (int) $jugador[$camp] ?>"
+                                min="0" class="camp">
                         </div>
 
                     <?php endforeach; ?>
@@ -472,7 +472,7 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
             <div class="flex flex-wrap gap-3 pt-2">
 
                 <button type="submit" name="modificar"
-                        class="boto-principal">
+                    class="boto-principal">
                     Guardar canvis
                 </button>
 
@@ -487,4 +487,5 @@ $equipsSeleccionats = array_map('intval', array_column($jugador['equips'], 'id')
     </main>
 
 </body>
+
 </html>

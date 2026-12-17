@@ -31,5 +31,3 @@ session_destroy();
 // Tornar al login
 header('Location: login.php');
 exit;
-
-?>

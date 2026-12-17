@@ -26,7 +26,7 @@ if (!isset($_SESSION['usuari_id']) && isset($_COOKIE['recordar_token'])) {
 
             $_SESSION['usuari_id'] = $usuari['usuari_id'];
             $_SESSION['nom_usuari'] = $usuari['nom_usuari'];
-
+            $_SESSION['rol'] = $usuari['rol'];
         } else {
 
             // El token no és vàlid o ha caducat
@@ -39,11 +39,11 @@ if (!isset($_SESSION['usuari_id']) && isset($_COOKIE['recordar_token'])) {
                 'samesite' => 'Lax'
             ]);
         }
-
     }
 }
 
 ?>
+
 
 <?php
 
@@ -89,21 +89,25 @@ try {
         $jugadorsPerPagina,
         $offset
     );
-
 } catch (PDOException $e) {
     die("Error en consultar els jugadors: " . $e->getMessage());
 }
 
 ?>
 
+
 <!DOCTYPE html>
+
+
 <html lang="ca">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Descobreix els 76 jugadors seleccionats per formar part de l'NBA 75th Anniversary Team.">
     <title>NBA Top 75</title>
+
 
     <!-- Tipografia Oswald -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +147,7 @@ try {
 
         /* Respectar la preferència de moviment reduït */
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -153,9 +158,12 @@ try {
             }
         }
     </style>
+
 </head>
 
+
 <body class="m-0 bg-white font-['Oswald'] text-black">
+
 
     <!-- Enllaç per saltar la navegació -->
     <a href="#contingut-principal" class="skip-link">
@@ -165,7 +173,7 @@ try {
     <!-- CAPÇALERA -->
     <header class="relative z-50 w-full border-b-[0.1875rem] border-[#17408B] bg-[#D2D2D2]">
 
-        <div class="mx-auto flex max-w-[120rem] items-center justify-between gap-5 px-5 py-2 max-[62rem]:flex-col">
+        <div class="mx-auto flex max-w-[120rem] flex-wrap items-center justify-between gap-4 px-5 py-2">
 
             <!-- LOGO -->
             <a href="Inici.php" class="shrink-0" aria-label="Tornar a l'inici">
@@ -173,49 +181,59 @@ try {
                     class="h-14 cursor-pointer rounded-[0.9375rem] transition-transform duration-300 hover:scale-105 max-[30rem]:h-12">
             </a>
 
-            <!-- BARRA DE NAVEGACIÓ -->
-            <nav class="flex-1" aria-label="Navegació principal">
-                <ul
-                    class="m-0 flex list-none flex-wrap items-center justify-center gap-6 p-0 max-[75rem]:gap-4 max-[48rem]:gap-3">
+            <!-- CERCADOR A L'ESQUERRA -->
+            <form role="search" aria-label="Cercador de jugadors" action="Inici.php" method="get" class="shrink-0">
+                <label for="cerca-jugadors" class="sr-only">
+                    Cerca jugadors
+                </label>
+
+                <input id="cerca-jugadors" name="q" type="search" placeholder="Cerca jugadors..."
+                    value="<?= htmlspecialchars($_GET['q'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    class="w-[11.875rem] max-w-full rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-3 py-2 text-[0.9375rem] focus:border-[#FF002F]">
+            </form>
+
+            <!-- BARRA DE NAVEGACIÓ (ENLLAÇOS ORIGINALS) -->
+            <nav class="min-w-0 flex-1" aria-label="Navegació principal">
+                <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-6 p-0 max-[75rem]:gap-4 max-[48rem]:gap-3">
 
                     <li>
                         <a href="#players-grid"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             Jugadors
                         </a>
                     </li>
 
                     <li>
                         <a href="#"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             Equips
                         </a>
                     </li>
 
                     <li>
                         <a href="#"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             Campionats (Anells)
                         </a>
                     </li>
 
                     <li>
                         <a href="#"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             MVPs
                         </a>
                     </li>
 
                     <li>
                         <a href="#"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             All Star
                         </a>
                     </li>
 
                     <li>
                         <a href="#"
-                            class="text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
+                            class="whitespace-nowrap text-[1.1875rem] font-bold text-[#384964] no-underline transition-colors hover:text-[#FF002F]">
                             Saló de la Fama
                         </a>
                     </li>
@@ -223,51 +241,74 @@ try {
                 </ul>
             </nav>
 
-            <!-- CERCADOR I ACCÉS -->
-            <div class="flex shrink-0 items-center gap-4 max-[62rem]:flex-wrap max-[62rem]:justify-center">
+            <!-- USUARI, MENÚ D'ADMINISTRACIÓ I SESSIÓ -->
+            <div class="flex shrink-0 items-center gap-3">
 
-                <form role="search" aria-label="Cercador de jugadors" action="Inici.php" method="get">
-                    <label for="cerca-jugadors" class="sr-only">
-                        Cerca jugadors
-                    </label>
+                <?php if (isset($_SESSION['usuari_id'])): ?>
 
-                    <input id="cerca-jugadors" name="q" type="search" placeholder="Cerca jugadors..."
-                        value="<?= htmlspecialchars($_GET['q'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                        class="w-[11.875rem] max-w-full rounded-[0.3125rem] border-2 border-[#17408B] bg-white px-3 py-2 text-[0.9375rem] focus:border-[#FF002F]">
-                </form>
+                    <span class="whitespace-nowrap font-bold text-[#384964]">
+                        Hola, <?= htmlspecialchars($_SESSION['nom_usuari'], ENT_QUOTES, 'UTF-8') ?>
+                    </span>
 
-                <div class="flex items-center gap-3 max-[30rem]:flex-col">
+                    <?php if (($_SESSION['rol'] ?? '') === 'administrador'): ?>
 
-                    <?php if (isset($_SESSION['usuari_id'])): ?>
+                        <details class="relative">
+                            <summary
+                                class="flex cursor-pointer list-none items-center justify-center rounded-[0.3125rem] bg-[#17408B] px-3 py-2 text-2xl font-bold leading-none text-white transition-colors hover:bg-[#FF002F]"
+                                aria-label="Obrir menú d'administració" title="Menú d'administració">
+                                ☰
+                            </summary>
 
-                        <span class="font-bold text-[#384964]">
-                            Hola, <?= htmlspecialchars($_SESSION['nom_usuari'], ENT_QUOTES, 'UTF-8') ?>
-                        </span>
+                            <div class="absolute right-0 top-full z-[100] mt-2 w-60 overflow-hidden rounded-[0.5rem] border-2 border-[#17408B] bg-white shadow-lg">
+                                <div class="bg-[#17408B] px-4 py-3">
+                                    <p class="m-0 font-bold uppercase tracking-wide text-white">
+                                        Administració
+                                    </p>
+                                </div>
 
-                        <a href="logout.php"
-                            class="rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
-                            Tanca la sessió
-                        </a>
+                                <a href="administracio/index.php"
+                                    class="block border-b border-[#D2D2D2] px-4 py-3 font-bold text-[#384964] no-underline transition-colors hover:bg-[#D2D2D2] hover:text-[#FF002F]">
+                                    Administració
+                                </a>
 
-                    <?php else: ?>
+                                <a href="administracio/jugadors.php"
+                                    class="block border-b border-[#D2D2D2] px-4 py-3 font-bold text-[#384964] no-underline transition-colors hover:bg-[#D2D2D2] hover:text-[#FF002F]">
+                                    Gestionar jugadors
+                                </a>
 
-                        <a href="login.php"
-                            class="rounded-[0.3125rem] bg-[#17408B] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
-                            Iniciar sessió
-                        </a>
-
-                        <a href="register.php"
-                            class="rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
-                            Registrar-se
-                        </a>
+                                <a href="administracio/usuaris.php"
+                                    class="block px-4 py-3 font-bold text-[#384964] no-underline transition-colors hover:bg-[#D2D2D2] hover:text-[#FF002F]">
+                                    Veure usuaris registrats
+                                </a>
+                            </div>
+                        </details>
 
                     <?php endif; ?>
 
-                </div>
+                    <a href="logout.php"
+                        class="whitespace-nowrap rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
+                        Tanca la sessió
+                    </a>
+
+                <?php else: ?>
+
+                    <a href="login.php"
+                        class="whitespace-nowrap rounded-[0.3125rem] bg-[#17408B] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
+                        Iniciar sessió
+                    </a>
+
+                    <a href="register.php"
+                        class="whitespace-nowrap rounded-[0.3125rem] bg-[#FF002F] px-4 py-2 text-[0.9375rem] font-bold text-white no-underline transition-opacity hover:opacity-80">
+                        Registrar-se
+                    </a>
+
+                <?php endif; ?>
+
             </div>
 
         </div>
     </header>
+
 
     <!-- CONTINGUT PRINCIPAL -->
     <main id="contingut-principal" tabindex="-1" class="pb-[1.875rem]">
@@ -644,5 +685,6 @@ try {
     </footer>
 
 </body>
+
 
 </html>

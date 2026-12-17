@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -35,6 +34,10 @@ if (isset($_GET['error'])) {
 
         case 'google':
             $missatgeError = 'No s’ha pogut iniciar sessió amb Google. Torna-ho a provar.';
+            break;
+
+        case 'github':
+            $missatgeError = 'No s’ha pogut iniciar sessió amb GitHub. Torna-ho a provar.';
             break;
 
         default:
@@ -107,6 +110,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -272,7 +276,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                 </div>
 
-                <!-- AUTENTICACIÓ AMB GOOGLE I APPLE -->
+                <!-- AUTENTICACIÓ AMB GOOGLE I GITHUB -->
                 <div class="flex justify-center gap-[0.9375rem]">
 
                     <!-- GOOGLE -->
@@ -285,15 +289,21 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
 
                     </a>
 
-                    <!-- APPLE -->
-                    <button type="button"
-                        aria-label="Inicia la sessió amb Apple"
+                    <!-- GITHUB -->
+                    <a href="controladors/ControladorGitHub.php"
+                        aria-label="Inicia la sessió amb GitHub"
                         class="flex h-[2.8125rem] w-[2.8125rem] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white transition-colors duration-300 hover:bg-[#D2D2D2]">
 
-                        <img src="img/logoappel.png" alt=""
-                            class="h-[1.5625rem] w-[1.5625rem] object-contain">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            class="h-[1.5625rem] w-[1.5625rem]"
+                            fill="currentColor"
+                            aria-hidden="true">
 
-                    </button>
+                            <path d="M12 .297a12 12 0 0 0-3.79 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.304-5.467-1.332-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.01 0c2.292-1.552 3.298-1.23 3.298-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.624-5.479 5.921.43.372.814 1.102.814 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297" />
+                        </svg>
+
+                    </a>
 
                 </div>
 
@@ -320,7 +330,7 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
         const errorUsuari = document.getElementById("error-user");
         const errorContrasenya = document.getElementById("error-password");
 
-        formulari.addEventListener("submit", function (event) {
+        formulari.addEventListener("submit", function(event) {
 
             errorUsuari.textContent = "";
             errorContrasenya.textContent = "";
@@ -353,16 +363,17 @@ if (isset($_GET['registre']) && $_GET['registre'] === 'correcte') {
             }
         });
 
-        usuari.addEventListener("input", function () {
+        usuari.addEventListener("input", function() {
             errorUsuari.textContent = "";
             usuari.removeAttribute("aria-invalid");
         });
 
-        contrasenya.addEventListener("input", function () {
+        contrasenya.addEventListener("input", function() {
             errorContrasenya.textContent = "";
             contrasenya.removeAttribute("aria-invalid");
         });
     </script>
 
 </body>
+
 </html>

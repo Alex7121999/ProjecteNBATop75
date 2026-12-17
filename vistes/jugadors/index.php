@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../../controladors/ControladorJugadors.php';
 ?>
@@ -202,4 +201,5 @@ require_once __DIR__ . '/../../controladors/ControladorJugadors.php';
     </footer>
 
 </body>
+
 </html>

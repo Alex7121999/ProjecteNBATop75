@@ -56,7 +56,7 @@ class Usuari
     // Obtenir un usuari pel seu nom d'usuari
     public function obtenirPerNomUsuari($nomUsuari)
     {
-        $consulta = "SELECT id, nom_usuari, contrasenya_hash
+        $consulta = "SELECT id, nom_usuari, contrasenya_hash, social_provider, rol
                      FROM usuaris
                      WHERE nom_usuari = :nom_usuari";
 
@@ -72,7 +72,7 @@ class Usuari
     // Obtenir un usuari pel seu correu electrònic
     public function obtenirPerCorreu($correu)
     {
-        $consulta = "SELECT id, nom_usuari, correu
+        $consulta = "SELECT id, nom_usuari, correu, social_provider
                      FROM usuaris
                      WHERE correu = :correu";
 
@@ -109,7 +109,8 @@ class Usuari
                         tokens_recordar.id AS token_id,
                         tokens_recordar.usuari_id,
                         tokens_recordar.data_expiracio,
-                        usuaris.nom_usuari
+                        usuaris.nom_usuari,
+                        usuaris.rol
                      FROM tokens_recordar
                      INNER JOIN usuaris
                      ON tokens_recordar.usuari_id = usuaris.id
@@ -238,13 +239,13 @@ class Usuari
     }
 
     // ==========================================
-    // AUTENTICACIÓ SOCIAL: GOOGLE I APPLE
+    // AUTENTICACIÓ SOCIAL: GOOGLE I GITHUB
     // ==========================================
 
     // Obtenir un usuari mitjançant el seu compte social
     public function obtenirPerCompteSocial($proveidor, $idProveidor)
     {
-        $consulta = "SELECT usuaris.id, usuaris.nom_usuari, usuaris.correu
+        $consulta = "SELECT usuaris.id, usuaris.nom_usuari, usuaris.correu, usuaris.rol
                      FROM usuaris
                      INNER JOIN usuaris_socials
                      ON usuaris.id = usuaris_socials.usuari_id
@@ -308,7 +309,6 @@ class Usuari
             $this->connexio->commit();
 
             return $usuariId;
-
         } catch (PDOException $e) {
 
             if ($this->connexio->inTransaction()) {

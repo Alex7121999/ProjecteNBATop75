@@ -44,7 +44,7 @@ try {
 
     // Buscar si aquest compte de Google ja està vinculat.
     $consulta = $connexio->prepare(
-        "SELECT u.id, u.nom_usuari
+        "SELECT u.id, u.nom_usuari, u.rol
          FROM usuaris_socials s
          INNER JOIN usuaris u ON u.id = s.usuari_id
          WHERE s.proveidor = :proveidor
@@ -82,15 +82,15 @@ try {
         }
 
         $nomUsuari = substr($baseUsuari, 0, 40)
-                   . '_' . bin2hex(random_bytes(4));
+            . '_' . bin2hex(random_bytes(4));
 
         // Crear l'usuari i vincular el compte social.
         $connexio->beginTransaction();
 
         $consulta = $connexio->prepare(
             "INSERT INTO usuaris
-             (nom_usuari, correu, contrasenya_hash, social_provider)
-             VALUES (:nom, :correu, NULL, 'Google')"
+             (nom_usuari, correu, contrasenya_hash, social_provider, rol)
+             VALUES (:nom, :correu, NULL, 'Google', 'usuari')"
         );
 
         $consulta->execute([
@@ -115,7 +115,8 @@ try {
 
         $usuari = [
             'id' => $usuariId,
-            'nom_usuari' => $nomUsuari
+            'nom_usuari' => $nomUsuari,
+            'rol' => 'usuari'
         ];
     }
 
@@ -124,6 +125,7 @@ try {
 
     $_SESSION['usuari_id'] = $usuari['id'];
     $_SESSION['nom_usuari'] = $usuari['nom_usuari'];
+    $_SESSION['rol'] = $usuari['rol'];
 
     header('Location: ../Inici.php');
     exit;

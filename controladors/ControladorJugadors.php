@@ -62,19 +62,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['crear'])) {
 
             header('Location: ../vistes/jugadors/index.php');
             exit;
-
         } catch (PDOException $e) {
 
             if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
 
                 header('Location: ../vistes/jugadors/crear.php?error=ordre_duplicat');
                 exit;
-
             } else {
 
                 header('Location: ../vistes/jugadors/crear.php?error=general');
                 exit;
-
             }
         }
     }
@@ -126,19 +123,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['modificar'])) {
 
             header('Location: ../vistes/jugadors/index.php');
             exit;
-
         } catch (PDOException $e) {
 
             if (isset($e->errorInfo[1]) && $e->errorInfo[1] == 1062) {
 
                 header('Location: ../vistes/jugadors/editar.php?id=' . $id . '&error=ordre_duplicat');
                 exit;
-
             } else {
 
                 header('Location: ../vistes/jugadors/editar.php?id=' . $id . '&error=general');
                 exit;
-
             }
         }
     }

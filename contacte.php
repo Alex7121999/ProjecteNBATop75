@@ -146,4 +146,5 @@ $missatgeInfo = $missatgeInfo ?? '';
     </footer>
 
 </body>
+
 </html>

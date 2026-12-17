@@ -81,17 +81,39 @@ $usuariModel = new Usuari();
 
 $usuari = $usuariModel->obtenirPerNomUsuari($nomUsuari);
 
-// Comprovar que existeixi i que la contrasenya sigui correcta.
-if (!$usuari || !password_verify($contrasenya, $usuari['contrasenya_hash'])) {
+// Comprovar que l'usuari existeixi.
+if (!$usuari) {
     header('Location: ../login.php?error=credencials_incorrectes');
     exit;
 }
 
-// Crear una sessió segura per a l'usuari.
+// Comprovar si és un compte d'autenticació social.
+if (!empty($usuari['social_provider'])) {
+    header(
+        'Location: ../login.php?error=login_social&proveidor=' .
+            urlencode($usuari['social_provider'])
+    );
+    exit;
+}
+
+// Comprovar la contrasenya dels comptes tradicionals.
+if (
+    empty($usuari['contrasenya_hash']) ||
+    !password_verify($contrasenya, $usuari['contrasenya_hash'])
+) {
+    header('Location: ../login.php?error=credencials_incorrectes');
+    exit;
+}
+
+// ==========================================
+// CREAR UNA SESSIÓ SEGURA
+// ==========================================
+
 session_regenerate_id(true);
 
 $_SESSION['usuari_id'] = $usuari['id'];
 $_SESSION['nom_usuari'] = $usuari['nom_usuari'];
+$_SESSION['rol'] = $usuari['rol'];
 
 // ==========================================
 // GESTIONAR L'OPCIÓ RECORDAR-ME
@@ -125,7 +147,6 @@ if ($recordar) {
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
-
 } else {
 
     // Si no es marca Recordar-me, eliminar la cookie anterior.

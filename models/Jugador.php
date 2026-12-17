@@ -146,7 +146,6 @@ class Jugador
             $this->connexio->commit();
 
             return true;
-
         } catch (PDOException $e) {
             if ($this->connexio->inTransaction()) {
                 $this->connexio->rollBack();
@@ -197,7 +196,6 @@ class Jugador
             $this->connexio->commit();
 
             return true;
-
         } catch (PDOException $e) {
             if ($this->connexio->inTransaction()) {
                 $this->connexio->rollBack();
@@ -241,5 +239,3 @@ class Jugador
         return $stmt->execute();
     }
 }
-
-?>

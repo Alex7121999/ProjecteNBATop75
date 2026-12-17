@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -71,7 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tokenValid) {
 
             header('Location: login.php');
             exit;
-
         } catch (Throwable $e) {
 
             error_log('Error canviant la contrasenya: ' . $e->getMessage());
@@ -131,6 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tokenValid) {
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
@@ -327,7 +326,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tokenValid) {
 
     <!-- VALIDACIÓ DEL FORMULARI -->
     <script>
-
         const formulari = document.getElementById("restablir-form");
 
         if (formulari) {
@@ -338,7 +336,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tokenValid) {
             const errorContrasenya = document.getElementById("error-contrasenya");
             const errorRepetir = document.getElementById("error-repetir");
 
-            formulari.addEventListener("submit", function (event) {
+            formulari.addEventListener("submit", function(event) {
 
                 errorContrasenya.textContent = "";
                 errorRepetir.textContent = "";
@@ -390,19 +388,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tokenValid) {
 
             });
 
-            contrasenya.addEventListener("input", function () {
+            contrasenya.addEventListener("input", function() {
                 errorContrasenya.textContent = "";
                 contrasenya.removeAttribute("aria-invalid");
             });
 
-            repetirContrasenya.addEventListener("input", function () {
+            repetirContrasenya.addEventListener("input", function() {
                 errorRepetir.textContent = "";
                 repetirContrasenya.removeAttribute("aria-invalid");
             });
 
         }
-
     </script>
 
 </body>
+
 </html>
